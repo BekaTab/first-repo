@@ -128,7 +128,7 @@ function detail(f) {
               </div>
             </details>` : '';
   return `
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="${src(f.hero)}" data-hero="${src(f.hero)}" alt="${esc(f.name)}" width="720" height="540" loading="lazy" decoding="async"></figure>${thumbs}
           </div>
@@ -142,14 +142,14 @@ function detail(f) {
             </div>${table}
             <p class="pdp-note">${I.I_BOX}<span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>`;
+        </div></template>`;
 }
 
 function card(f) {
   const search = [f.name, f.short, catById[f.cat].name, ...f.rows.map(r => r.m), ...f.rows.flatMap(r => r.v)].join(' ').toLowerCase();
   return `
       <article class="fam" id="${f.id}" data-fam="${f.id}" data-search="${esc(search)}">
-        <div class="fam-media"><img src="${src(f.hero)}" alt="${esc(f.name)}" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true">${I.I_CHECK}</span></div>
+        <div class="fam-media"><img src="${src(f.hero).replace('.webp', '-m.webp')}" srcset="${src(f.hero).replace('.webp', '-m.webp')} 480w, ${src(f.hero)} 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="${esc(f.name)}" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true">${I.I_CHECK}</span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#${f.id}" class="fam-link">${f.name}</a></h4>
           <p class="fam-short">${f.short}</p>

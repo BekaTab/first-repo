@@ -214,6 +214,9 @@ def cmd_out():
         big.save(os.path.join(SITE_IMG, name + '.webp'), 'WEBP', quality=82, method=6)
         small.save(os.path.join(SITE_IMG, name + '-s.webp'), 'WEBP', quality=80, method=6)
         manifest[spec] = name
+    for f in d['families']:          # 480x360 copies of the card photos (cards show them at about 300 px)
+        n = manifest[f['hero']]
+        Image.open(os.path.join(SITE_IMG, n + '.webp')).convert('RGB').resize((480, 360), Image.LANCZOS).save(os.path.join(SITE_IMG, n + '-m.webp'), 'WEBP', quality=80, method=6)
     json.dump(manifest, open(os.path.join(HERE, 'images.json'), 'w'), indent=1)
     total = sum(os.path.getsize(os.path.join(SITE_IMG, x)) for x in os.listdir(SITE_IMG))
     print(len(manifest), 'images exported,', f'{total / 1e6:.1f} MB;', len(missing), 'still waiting for upscale')

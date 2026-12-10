@@ -21,7 +21,7 @@ const ok = (cond, msg) => { if (cond) { pass++; } else { fail++; console.log('FA
     fams: document.querySelectorAll('.fam').length,
     cats: document.querySelectorAll('.cat').length,
     tabs: document.querySelectorAll('#tabs [data-filter]').length,
-    details: document.querySelectorAll('.fam .fam-detail[hidden]').length,
+    details: document.querySelectorAll('.fam template.fam-tpl').length,
     ids: [...document.querySelectorAll('[id]')].map(e => e.id),
     about: !!document.querySelector('#about .howto .steps'),
     nav: [...document.querySelectorAll('#nav-pill a')].map(a => a.getAttribute('href')).join(' '),

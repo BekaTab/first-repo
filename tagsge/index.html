@@ -116,8 +116,8 @@ h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
 }
 
 /* ===== header ===== */
-.site-header{position:sticky;top:0;z-index:50;height:var(--header-h);background:var(--hero-bg);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s}
-.site-header.is-scrolled,.menu-open .site-header{background:rgba(255,255,255,.88);border-bottom-color:var(--line)}
+.site-header{position:sticky;top:0;z-index:50;height:var(--header-h);background:var(--hero-bg);border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s}
+.site-header.is-scrolled,.menu-open .site-header{background:#fff;border-bottom-color:var(--line)}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--accent),var(--violet))}
 .header-inner{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
 .brand{display:inline-flex;justify-self:start;border-radius:8px}
@@ -158,8 +158,7 @@ html.menu-open{overflow:hidden}
 .hero-sub{margin-top:20px;max-width:500px}
 .hero-cta{margin-top:34px}
 .hero-art{margin:0}
-.hero-art img{width:100%;height:auto;will-change:transform;transition:transform .6s var(--ease)}
-@media (prefers-reduced-motion:no-preference){.hero-art .floaty{animation:floaty 8s ease-in-out infinite}}
+.hero-art img{width:100%;height:auto}
 @keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -8px}}
 
 /* services */
@@ -256,7 +255,7 @@ html.menu-open{overflow:hidden}
 
 /* ===== product dialog ===== */
 .pdp{width:min(1200px,calc(100vw - 40px));max-width:none;height:min(780px,calc(100dvh - 40px));max-height:none;margin:auto;padding:0;border:0;border-radius:28px;background:#fff;color:var(--text);box-shadow:0 50px 120px -40px rgba(11,13,18,.55);overflow:hidden}
-.pdp::backdrop{background:rgba(11,13,18,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pdp::backdrop{background:rgba(11,13,18,.5)}
 @media (prefers-reduced-motion:no-preference){.pdp[open]{animation:pdpIn .45s var(--ease)}.pdp[open]::backdrop{animation:fadeIn .35s ease}}
 @keyframes pdpIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}}
@@ -349,14 +348,13 @@ html.dialog-open{overflow:hidden}
 .tech:hover{transform:translateY(-5px);background:color-mix(in srgb,var(--c) 7%,#fff);border-color:color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 28px 52px -28px color-mix(in srgb,var(--c) 60%,transparent)}
 .tech-visual{position:relative;display:grid;place-items:center;height:132px;overflow:hidden;background:color-mix(in srgb,var(--c) 7%,#fff);border-bottom:1px solid color-mix(in srgb,var(--c) 14%,transparent);transition:background-color .45s}
 .tech:hover .tech-visual{background:color-mix(in srgb,var(--c) 12%,#fff)}
-.glow{position:absolute;border-radius:50%;filter:blur(32px);opacity:.5;transition:opacity .45s}
-.glow.g1{width:210px;height:210px;left:-50px;top:-100px;background:color-mix(in srgb,var(--c) 55%,#fff)}
-.glow.g2{width:190px;height:190px;right:-50px;bottom:-120px;background:color-mix(in srgb,var(--c) 38%,#fff)}
+.glow{position:absolute;border-radius:50%;opacity:.6;transition:opacity .45s}
+.glow.g1{width:260px;height:260px;left:-70px;top:-130px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 45%,#fff),transparent)}
+.glow.g2{width:240px;height:240px;right:-70px;bottom:-150px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 35%,#fff),transparent)}
 .tech:hover .glow{opacity:.85}
-@media (prefers-reduced-motion:no-preference){.glow.g1{animation:drift1 16s ease-in-out infinite alternate}.glow.g2{animation:drift2 21s ease-in-out infinite alternate}}
 @keyframes drift1{to{transform:translate(150px,50px) scale(1.15)}}
 @keyframes drift2{to{transform:translate(-140px,-40px) scale(1.2)}}
-.emblem{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:19px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.95);box-shadow:0 14px 32px -16px color-mix(in srgb,var(--c) 70%,transparent);color:color-mix(in srgb,var(--c) 85%,#000);transition:transform .45s var(--ease)}
+.emblem{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:19px;background:#fff;border:1px solid rgba(255,255,255,.95);box-shadow:0 14px 32px -16px color-mix(in srgb,var(--c) 70%,transparent);color:color-mix(in srgb,var(--c) 85%,#000);transition:transform .45s var(--ease)}
 .emblem svg{width:28px;height:28px}
 .tech:hover .emblem{transform:translateY(-3px) scale(1.05)}
 .tech:hover .tech-freq{background:#fff}
@@ -605,7 +603,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       </div>
       <div class="grid">
       <article class="fam" id="rf-antennas" data-fam="rf-antennas" data-search="rf ანტენები ყველაზე ხელმისაწვდომი სისტემა ტანსაცმლის მაღაზიისა და ბუტიკისთვის. დამცავი ანტენები rs4001 rs7001 rs7002 2 ანტენა 1560 × 370 × 100 1.0–1.8 მ 1 ან 2 ანტენა 1625 × 400 × 40 1.6–2.5 მ 1 ან 2 ანტენა 1620 × 380 × 60 1.6–2.5 მ">
-        <div class="fam-media"><img src="img/p/rf-antennas.webp" alt="RF ანტენები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rf-antennas-m.webp" srcset="img/p/rf-antennas-m.webp 480w, img/p/rf-antennas.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="RF ანტენები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rf-antennas" class="fam-link">RF ანტენები</a></h4>
           <p class="fam-short">ყველაზე ხელმისაწვდომი სისტემა ტანსაცმლის მაღაზიისა და ბუტიკისთვის.</p>
@@ -616,7 +614,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rf-antennas.webp" data-hero="img/p/rf-antennas.webp" alt="RF ანტენები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -646,10 +644,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="am-antennas" data-fam="am-antennas" data-search="am ანტენები ფართო შესასვლელისთვის. მუშაობს ლითონზე, ფოლგასა და სითხეზეც. დამცავი ანტენები am8001 am8002 am8005 1530 × 400 × 35 1.6–2.2 მ 16 კგ (კომპლექტი) 1570 × 430 × 35 1.8–2.4 მ 18 კგ (კომპლექტი) 1500 × 320 × 20 1.6–2.2 მ 17 კგ (1 ანტენა)">
-        <div class="fam-media"><img src="img/p/am-antennas.webp" alt="AM ანტენები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/am-antennas-m.webp" srcset="img/p/am-antennas-m.webp 480w, img/p/am-antennas.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="AM ანტენები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#am-antennas" class="fam-link">AM ანტენები</a></h4>
           <p class="fam-short">ფართო შესასვლელისთვის. მუშაობს ლითონზე, ფოლგასა და სითხეზეც.</p>
@@ -660,7 +658,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/am-antennas.webp" data-hero="img/p/am-antennas.webp" alt="AM ანტენები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -690,10 +688,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="rfid-antennas" data-fam="rfid-antennas" data-search="rfid ანტენები გაჩვენებთ, კონკრეტულად რომელი ნივთი გავიდა. დამცავი ანტენები ria06 ria09 კარიბჭე 1496.5 × 150 × 370 0–2 მ (ანტენებს შორის 2.4 მ-მდე) ეკრანი, ვიზიტორების მთვლელი, ხმა და შუქი, ქსელი ჭერზე 600 × 390 × 27 0–5 მ 500-ზე მეტი ეტიკეტი წამში, ხმა და შუქი, tcp/ip">
-        <div class="fam-media"><img src="img/p/rfid-antennas.webp" alt="RFID ანტენები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rfid-antennas-m.webp" srcset="img/p/rfid-antennas-m.webp 480w, img/p/rfid-antennas.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="RFID ანტენები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rfid-antennas" class="fam-link">RFID ანტენები</a></h4>
           <p class="fam-short">გაჩვენებთ, კონკრეტულად რომელი ნივთი გავიდა.</p>
@@ -704,7 +702,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rfid-antennas.webp" data-hero="img/p/rfid-antennas.webp" alt="RFID ანტენები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -728,7 +726,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       </div>
     </section>
@@ -740,7 +738,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       </div>
       <div class="grid">
       <article class="fam" id="round-tags" data-fam="round-tags" data-search="მრგვალი და კვადრატული ჩიპები ყველაზე გავრცელებული ჩიპები ტანსაცმლისთვის. პლასტმასის ჩიპები t002 t015 t022 t021 t025 t024 t027 t028 t026 50 × 19 მმ, კვადრატული 8.2 mhz 1 000 ც. ø50 × 22 მმ 8.2 mhz / 58 khz 500 ც. ø51 × 22 მმ 8.2 mhz 1 000 ც. ø33 × 22 მმ 8.2 mhz 1 000 ც. ø30 × 21 მმ 8.2 mhz 1 000 ც. ø34 × 23 მმ 8.2 mhz 1 000 ც. ø45 × 22 მმ 8.2 mhz / 58 khz 1 000 ც. ø53 × 22 მმ 8.2 mhz / 58 khz 500 ც. ø63 × 22 მმ 8.2 mhz / 58 khz 500 ც.">
-        <div class="fam-media"><img src="img/p/round-tags.webp" alt="მრგვალი და კვადრატული ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/round-tags-m.webp" srcset="img/p/round-tags-m.webp 480w, img/p/round-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="მრგვალი და კვადრატული ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#round-tags" class="fam-link">მრგვალი და კვადრატული ჩიპები</a></h4>
           <p class="fam-short">ყველაზე გავრცელებული ჩიპები ტანსაცმლისთვის.</p>
@@ -751,7 +749,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/round-tags.webp" data-hero="img/p/round-tags.webp" alt="მრგვალი და კვადრატული ჩიპები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -799,10 +797,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="pencil-tags" data-fam="pencil-tags" data-search="წაგრძელებული ჩიპები მსუბუქი ჩიპები თხელი ქსოვილისთვის. პლასტმასის ჩიპები t051 t052 t053 t055 t056 t054 t057 t059 45 × 13 × 19 8.2 mhz / 58 khz 51 × 13 × 19 8.2 mhz / 58 khz 65 × 16 × 18 8.2 mhz / 58 khz 50 × 13 × 20 8.2 mhz / 58 khz 60 × 16 × 20 8.2 mhz / 58 khz 69 × 26 × 21 58 khz 58 × 18 × 18 8.2 mhz / 58 khz 60 × 20 8.2 mhz / 58 khz">
-        <div class="fam-media"><img src="img/p/pencil-tags.webp" alt="წაგრძელებული ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/pencil-tags-m.webp" srcset="img/p/pencil-tags-m.webp 480w, img/p/pencil-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="წაგრძელებული ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#pencil-tags" class="fam-link">წაგრძელებული ჩიპები</a></h4>
           <p class="fam-short">მსუბუქი ჩიპები თხელი ქსოვილისთვის.</p>
@@ -813,7 +811,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/pencil-tags.webp" data-hero="img/p/pencil-tags.webp" alt="წაგრძელებული ჩიპები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -859,10 +857,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="flat-tags" data-fam="flat-tags" data-search="ბრტყელი ჩიპები ტანსაცმელზე თითქმის არ ჩანს და მოზომვაში ხელს არ უშლის. პლასტმასის ჩიპები t048 t009 t050 t058 t060 t061 t062 53 × 27 × 18 8.2 mhz მაგნიტური 66 × 29 × 21 8.2 mhz / 58 khz გაძლიერებული (16 000+ გაუსი) 67 × 22 58 khz მაგნიტური 62 × 25 8.2 mhz / 58 khz მაგნიტური 60 × 25 58 khz მაგნიტური 60 × 25 58 khz მაგნიტური 62 × 30 8.2 mhz / 58 khz მაგნიტური, ფოლადის ფირფიტით">
-        <div class="fam-media"><img src="img/p/flat-tags.webp" alt="ბრტყელი ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/flat-tags-m.webp" srcset="img/p/flat-tags-m.webp 480w, img/p/flat-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="ბრტყელი ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#flat-tags" class="fam-link">ბრტყელი ჩიპები</a></h4>
           <p class="fam-short">ტანსაცმელზე თითქმის არ ჩანს და მოზომვაში ხელს არ უშლის.</p>
@@ -873,7 +871,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/flat-tags.webp" data-hero="img/p/flat-tags.webp" alt="ბრტყელი ჩიპები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -913,10 +911,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="special-tags" data-fam="special-tags" data-search="სპეციალური ჩიპები საბავშვო, დეკორატიული და ფარული ქინძისთავით. პლასტმასის ჩიპები t071 t072 t073 t081 პანდა, საბავშვო 45 × 43 × 22 8.2 mhz / 58 khz ყვავილი ø42 8.2 mhz კომპაქტური, შავი 57 × 34 × 29 8.2 mhz / 58 khz ფარული ქინძისთავით 65 × 38 8.2 mhz / 58 khz">
-        <div class="fam-media"><img src="img/p/special-tags.webp" alt="სპეციალური ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/special-tags-m.webp" srcset="img/p/special-tags-m.webp 480w, img/p/special-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="სპეციალური ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#special-tags" class="fam-link">სპეციალური ჩიპები</a></h4>
           <p class="fam-short">საბავშვო, დეკორატიული და ფარული ქინძისთავით.</p>
@@ -927,7 +925,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/special-tags.webp" data-hero="img/p/special-tags.webp" alt="სპეციალური ჩიპები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -965,10 +963,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="ink-tags" data-fam="ink-tags" data-search="საღებავიანი ჩიპები ძალით მოხსნისას საღებავი იღვრება და ნივთი ფუჭდება. პლასტმასის ჩიპები i010 i009 i012 i006 i006-clear i016 i014 i020 i021 i001 i0012 i003 i004 i005 i007 i008 i018 i019 ø50 × 25 მმ 8.2 mhz / 58 khz თეთრი, ნაცრისფერი ø49 × 23 მმ 8.2 mhz / 58 khz თეთრი, ნაცრისფერი ø45 მმ 8.2 mhz / 58 khz შავი, ნაცრისფერი, თეთრი ø55 × 25 მმ 8.2 mhz / 58 khz შავი, თეთრი ø55 × 25 მმ 8.2 mhz / 58 khz გამჭვირვალე ø45 × 25 მმ 8.2 mhz / 58 khz ნაცრისფერი, თეთრი ø53 × 20 მმ 8.2 mhz / 58 khz ნაცრისფერი, თეთრი 50 × 25 მმ 8.2 mhz / 58 khz წითელი, ნაცრისფერი 47 × 41 მმ 8.2 mhz / 58 khz შავი 42 × 28 მმ არა, მხოლოდ საღებავი თეთრი, გამჭვირვალე ø25 × 8 მმ არა, მხოლოდ საღებავი გამჭვირვალე 42 × 28 მმ არა, მხოლოდ საღებავი თეთრი, გამჭვირვალე 40 × 25 მმ არა, მხოლოდ საღებავი თეთრი, შავი, გამჭვირვალე ø42 მმ არა, მხოლოდ საღებავი ბეჟი 53 × 28 × 15 მმ არა, მხოლოდ საღებავი ნაცრისფერი 42 × 27 × 10 მმ არა, მხოლოდ საღებავი თეთრი, გამჭვირვალე ø20 მმ არა, მხოლოდ საღებავი გამჭვირვალე 37 × 24.5 × 13.5 მმ არა, მხოლოდ საღებავი თეთრი">
-        <div class="fam-media"><img src="img/p/ink-tags.webp" alt="საღებავიანი ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/ink-tags-m.webp" srcset="img/p/ink-tags-m.webp 480w, img/p/ink-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="საღებავიანი ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#ink-tags" class="fam-link">საღებავიანი ჩიპები</a></h4>
           <p class="fam-short">ძალით მოხსნისას საღებავი იღვრება და ნივთი ფუჭდება.</p>
@@ -979,7 +977,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/ink-tags.webp" data-hero="img/p/ink-tags.webp" alt="საღებავიანი ჩიპები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -1045,10 +1043,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="lanyard-tags" data-fam="lanyard-tags" data-search="ჩიპები თოკით ჩანთების, ფეხსაცმლისა და აქსესუარებისთვის. პლასტმასის ჩიპები t023 t022 t085 ფანქრისებრი 55 × 24 × 12 6, 9 ან 180 სმ მინი, მოსახსნელი თოკით 46 × 14 ფოლადის სამაგრი ჩანთისთვის 72 × 37 ფოლადის რკალი">
-        <div class="fam-media"><img src="img/p/lanyard-tags.webp" alt="ჩიპები თოკით" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/lanyard-tags-m.webp" srcset="img/p/lanyard-tags-m.webp 480w, img/p/lanyard-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="ჩიპები თოკით" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#lanyard-tags" class="fam-link">ჩიპები თოკით</a></h4>
           <p class="fam-short">ჩანთების, ფეხსაცმლისა და აქსესუარებისთვის.</p>
@@ -1059,7 +1057,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/lanyard-tags.webp" data-hero="img/p/lanyard-tags.webp" alt="ჩიპები თოკით" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -1089,10 +1087,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="optical-tags" data-fam="optical-tags" data-search="სათვალის ჩიპები მზისა და ოპტიკური სათვალეებისთვის. პლასტმასის ჩიპები o003 o006 o008 52 × 31 მაგნიტური ნაცრისფერი, თეთრი 25 × 25 მექანიკური ნაცრისფერი, თეთრი 41 × 23 მაგნიტური შავი">
-        <div class="fam-media"><img src="img/p/optical-tags.webp" alt="სათვალის ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/optical-tags-m.webp" srcset="img/p/optical-tags-m.webp 480w, img/p/optical-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="სათვალის ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#optical-tags" class="fam-link">სათვალის ჩიპები</a></h4>
           <p class="fam-short">მზისა და ოპტიკური სათვალეებისთვის.</p>
@@ -1103,7 +1101,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/optical-tags.webp" data-hero="img/p/optical-tags.webp" alt="სათვალის ჩიპები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -1133,10 +1131,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="peg-tags" data-fam="peg-tags" data-search="ჩამოსაკიდი ჩიპები სტენდზე ჩამოკიდებული შეფუთვისა და ბლისტერებისთვის. პლასტმასის ჩიპები t082 t075 სტენდის კაუჭზე 42 × 47 × 32 ყვითელი ბლისტერზე 55 × 55 ნაცრისფერი, თეთრი">
-        <div class="fam-media"><img src="img/p/peg-tags.webp" alt="ჩამოსაკიდი ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/peg-tags-m.webp" srcset="img/p/peg-tags-m.webp 480w, img/p/peg-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="ჩამოსაკიდი ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#peg-tags" class="fam-link">ჩამოსაკიდი ჩიპები</a></h4>
           <p class="fam-short">სტენდზე ჩამოკიდებული შეფუთვისა და ბლისტერებისთვის.</p>
@@ -1147,7 +1145,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/peg-tags.webp" data-hero="img/p/peg-tags.webp" alt="ჩამოსაკიდი ჩიპები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -1175,7 +1173,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       </div>
     </section>
@@ -1187,7 +1185,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       </div>
       <div class="grid">
       <article class="fam" id="am-labels" data-fam="am-labels" data-search="am სტიკერები ფურცლად ან რულონად, თეთრი ან შტრიხკოდიანი. დამცავი სტიკერები dr001 dr002 dr003 dr004 შტრიხკოდიანი ფურცლად 5 000 ც. ყუთში თეთრი ფურცლად 5 000 ც. ყუთში შტრიხკოდიანი რულონად 3 000 ან 7 500 ც. თეთრი რულონად 3 000 ან 7 500 ც.">
-        <div class="fam-media"><img src="img/p/am-labels.webp" alt="AM სტიკერები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/am-labels-m.webp" srcset="img/p/am-labels-m.webp 480w, img/p/am-labels.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="AM სტიკერები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#am-labels" class="fam-link">AM სტიკერები</a></h4>
           <p class="fam-short">ფურცლად ან რულონად, თეთრი ან შტრიხკოდიანი.</p>
@@ -1198,7 +1196,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/am-labels.webp" data-hero="img/p/am-labels.webp" alt="AM სტიკერები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1232,10 +1230,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="am-special-labels" data-fam="am-special-labels" data-search="სპეციალური am სტიკერები ჩასადები, წყალგამძლე, სამკაულისთვის და ლოგოთი. დამცავი სტიკერები ali01 alw01 alj01 გაფრთხილებით ლოგოთი გამჭვირვალე შეფუთვაში ჩასადები 48.8 × 11 × 1.8 წყალგამძლე 49.5 × 14.7 × 2.0 სამკაულისთვის 48.8 × 11 × 1.8 პლასტმასის გამაფრთხილებელი საფარით სტანდარტული თქვენი ლოგოს ბეჭდვით სტანდარტული გამჭვირვალე საფარით სტანდარტული">
-        <div class="fam-media"><img src="img/p/am-special-labels.webp" alt="სპეციალური AM სტიკერები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/am-special-labels-m.webp" srcset="img/p/am-special-labels-m.webp 480w, img/p/am-special-labels.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="სპეციალური AM სტიკერები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#am-special-labels" class="fam-link">სპეციალური AM სტიკერები</a></h4>
           <p class="fam-short">ჩასადები, წყალგამძლე, სამკაულისთვის და ლოგოთი.</p>
@@ -1246,7 +1244,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/am-special-labels.webp" data-hero="img/p/am-special-labels.webp" alt="სპეციალური AM სტიკერები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1284,10 +1282,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="rf-labels" data-fam="rf-labels" data-search="rf სტიკერები თეთრი, შტრიხკოდიანი ან გამჭვირვალე — 8 ზომა. დამცავი სტიკერები rl4040 rl3030 rl5050 rl2626 rl3040 r40 r33 r50 40 × 40 მმ კვადრატული 30 × 30 მმ კვადრატული 50 × 50 მმ კვადრატული 26 × 26 მმ კვადრატული 40 × 30 მმ მართკუთხა ø40 მმ მრგვალი ø33 მმ მრგვალი ø50 მმ მრგვალი">
-        <div class="fam-media"><img src="img/p/rf-labels.webp" alt="RF სტიკერები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rf-labels-m.webp" srcset="img/p/rf-labels-m.webp 480w, img/p/rf-labels.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="RF სტიკერები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rf-labels" class="fam-link">RF სტიკერები</a></h4>
           <p class="fam-short">თეთრი, შტრიხკოდიანი ან გამჭვირვალე — 8 ზომა.</p>
@@ -1298,7 +1296,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rf-labels.webp" data-hero="img/p/rf-labels.webp" alt="RF სტიკერები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1340,10 +1338,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="clear-labels" data-fam="clear-labels" data-search="გამჭვირვალე rf სტიკერები კოსმეტიკისთვის: შტრიხკოდი და ბრენდი ჩანს. დამცავი სტიკერები rl1552 rl2050 rl1965 15 × 52 მმ 20 × 50 მმ 19 × 65 მმ">
-        <div class="fam-media"><img src="img/p/clear-labels.webp" alt="გამჭვირვალე RF სტიკერები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/clear-labels-m.webp" srcset="img/p/clear-labels-m.webp 480w, img/p/clear-labels.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="გამჭვირვალე RF სტიკერები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#clear-labels" class="fam-link">გამჭვირვალე RF სტიკერები</a></h4>
           <p class="fam-short">კოსმეტიკისთვის: შტრიხკოდი და ბრენდი ჩანს.</p>
@@ -1354,7 +1352,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/clear-labels.webp" data-hero="img/p/clear-labels.webp" alt="გამჭვირვალე RF სტიკერები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -1384,10 +1382,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="frozen-labels" data-fam="frozen-labels" data-search="სტიკერები გაყინული პროდუქტისთვის ტენს და ყინვას უძლებს: ხორცი, თევზი, სასმელი. დამცავი სტიკერები afl01 nrl4040 nrl3030 rfl4040-p am 58 khz 45 × 10.5 მმ წითელი, 48 ც. ფურცელზე rf 8.2 mhz 40 × 40 მმ თეთრი, შტრიხკოდიანი, ლოგოთი rf 8.2 mhz 30 × 30 მმ თეთრი, შტრიხკოდიანი, ლოგოთი rf 8.2 mhz 40 × 40 მმ „ცივი ჯაჭვის“ წარწერით">
-        <div class="fam-media"><img src="img/p/frozen-labels.webp" alt="სტიკერები გაყინული პროდუქტისთვის" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/frozen-labels-m.webp" srcset="img/p/frozen-labels-m.webp 480w, img/p/frozen-labels.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="სტიკერები გაყინული პროდუქტისთვის" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#frozen-labels" class="fam-link">სტიკერები გაყინული პროდუქტისთვის</a></h4>
           <p class="fam-short">ტენს და ყინვას უძლებს: ხორცი, თევზი, სასმელი.</p>
@@ -1398,7 +1396,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/frozen-labels.webp" data-hero="img/p/frozen-labels.webp" alt="სტიკერები გაყინული პროდუქტისთვის" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1431,10 +1429,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="custom-labels" data-fam="custom-labels" data-search="სტიკერები თქვენი დიზაინით ლოგო, qr კოდი, გაფრთხილება ან სასურველი ფორმა. დამცავი სტიკერები rp02 rp01 rp03 rp04 ფორმა თქვენი დიზაინით qr კოდით გამჭვირვალე, გამაფრთხილებელი წარწერით თერმოპრინტერზე დასაბეჭდი, ფერადი სასურველი ფორმა და ზომა">
-        <div class="fam-media"><img src="img/p/custom-labels.webp" alt="სტიკერები თქვენი დიზაინით" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/custom-labels-m.webp" srcset="img/p/custom-labels-m.webp 480w, img/p/custom-labels.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="სტიკერები თქვენი დიზაინით" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#custom-labels" class="fam-link">სტიკერები თქვენი დიზაინით</a></h4>
           <p class="fam-short">ლოგო, QR კოდი, გაფრთხილება ან სასურველი ფორმა.</p>
@@ -1445,7 +1443,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/custom-labels.webp" data-hero="img/p/custom-labels.webp" alt="სტიკერები თქვენი დიზაინით" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1481,7 +1479,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       </div>
     </section>
@@ -1493,7 +1491,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       </div>
       <div class="grid">
       <article class="fam" id="rf-deactivators" data-fam="rf-deactivators" data-search="rf დეაქტივატორები სალაროზე rf სტიკერს გადახდისას თიშავს. დეაქტივატორები rd001 rd002 rd003 დაფა + დეკოდერი დაფა 24 × 24 × 1 სმ 10–15 სმ, 120 ნივთი წუთში მაგიდაში ჩასაშენებელი დაფა 24 × 24 სმ (ხვრელი 20.5 × 20.5 სმ) 5–15 სმ ერთიანი, ციფრული, ხმითა და შუქით 245 × 235 მმ —">
-        <div class="fam-media"><img src="img/p/rf-deactivators.webp" alt="RF დეაქტივატორები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rf-deactivators-m.webp" srcset="img/p/rf-deactivators-m.webp 480w, img/p/rf-deactivators.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="RF დეაქტივატორები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rf-deactivators" class="fam-link">RF დეაქტივატორები</a></h4>
           <p class="fam-short">სალაროზე RF სტიკერს გადახდისას თიშავს.</p>
@@ -1504,7 +1502,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rf-deactivators.webp" data-hero="img/p/rf-deactivators.webp" alt="RF დეაქტივატორები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1530,10 +1528,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="am-deactivators" data-fam="am-deactivators" data-search="am დეაქტივატორები სალაროზე am სტიკერს გადახდისას თიშავს. დეაქტივატორები ad005 ad006 ad002 ერთიანი 230 × 190 × 55 15 სმ (დეაქტივაცია 10 სმ) დაფა + დეკოდერი დაფა 235 × 235 × 30 15–20 სმ ჩასაშენებელი 228 × 198 × 62 15–20 სმ">
-        <div class="fam-media"><img src="img/p/am-deactivators.webp" alt="AM დეაქტივატორები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/am-deactivators-m.webp" srcset="img/p/am-deactivators-m.webp 480w, img/p/am-deactivators.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="AM დეაქტივატორები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#am-deactivators" class="fam-link">AM დეაქტივატორები</a></h4>
           <p class="fam-short">სალაროზე AM სტიკერს გადახდისას თიშავს.</p>
@@ -1544,7 +1542,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/am-deactivators.webp" data-hero="img/p/am-deactivators.webp" alt="AM დეაქტივატორები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1570,7 +1568,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       </div>
     </section>
@@ -1582,7 +1580,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       </div>
       <div class="grid">
       <article class="fam" id="metal-detachers" data-fam="metal-detachers" data-search="ლითონის მაგნიტები სტანდარტული, superlock და hyperlock სიძლიერით. ჩიპის მოსახსნელი მაგნიტები d001 d003 d011 d009 d201 d202 d203 d007-a d007-b d012 სტანდარტული გასაღებიანი საკეტი (სურვილით) superlock გასაღებიანი საკეტი (სურვილით) superlock გასაღებიანი საკეტი (სურვილით) superlock გასაღებიანი საკეტი (სურვილით) hyperlock გასაღებიანი საკეტი (სურვილით) hyperlock გასაღებიანი საკეტი (სურვილით) hyperlock გასაღებიანი საკეტი (სურვილით) superlock — superlock — სტანდარტული ან superlock თოკით და გასაღებით, ø40 × 45 მმ">
-        <div class="fam-media"><img src="img/p/metal-detachers.webp" alt="ლითონის მაგნიტები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/metal-detachers-m.webp" srcset="img/p/metal-detachers-m.webp 480w, img/p/metal-detachers.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="ლითონის მაგნიტები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#metal-detachers" class="fam-link">ლითონის მაგნიტები</a></h4>
           <p class="fam-short">სტანდარტული, Superlock და Hyperlock სიძლიერით.</p>
@@ -1593,7 +1591,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/metal-detachers.webp" data-hero="img/p/metal-detachers.webp" alt="ლითონის მაგნიტები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1639,10 +1637,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="cased-detachers" data-fam="cased-detachers" data-search="მაგნიტები დამცავი კორპუსით კორპუსი საკეტით — უცხო ვერ გამოიყენებს. ჩიპის მოსახსნელი მაგნიტები d401 d014 d018 ø111 × 50 × 47 superlock შავი ლითონი, საკეტით და თოკით ø74 × 86 5 000 ან 8 000 გაუსი შავი პლასტმასი ø82 × 75 8 000 ან 11 000 გაუსი შავი პლასტმასი">
-        <div class="fam-media"><img src="img/p/cased-detachers.webp" alt="მაგნიტები დამცავი კორპუსით" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/cased-detachers-m.webp" srcset="img/p/cased-detachers-m.webp 480w, img/p/cased-detachers.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="მაგნიტები დამცავი კორპუსით" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#cased-detachers" class="fam-link">მაგნიტები დამცავი კორპუსით</a></h4>
           <p class="fam-short">კორპუსი საკეტით — უცხო ვერ გამოიყენებს.</p>
@@ -1653,7 +1651,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/cased-detachers.webp" data-hero="img/p/cased-detachers.webp" alt="მაგნიტები დამცავი კორპუსით" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1678,7 +1676,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       </div>
     </section>
@@ -1690,7 +1688,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       </div>
       <div class="grid">
       <article class="fam" id="pins" data-fam="pins" data-search="ქინძისთავები ფოლადის, პლასტმასის, საღებავიანი და სიგნალიზაციით. ქინძისთავები და თოკები p001 p002 p004 p005 p007 p008 p009 p011 p012 გამჭვირვალე გრძელი საღებავიანი სიგნალიზაციით ბრტყელი, დაკბილული 16 ან 19 მმ 12 მმ ბრტყელი, გლუვი 16 ან 19 მმ 12 მმ კონუსური, ფოლადის 16 ან 19 მმ 14 მმ გუმბათისებრი, ფოლადის 16 ან 19 მმ 15 ან 18 მმ გუმბათისებრი, პლასტმასის 16 ან 19 მმ 20 მმ კაუჭიანი 16 ან 19 მმ 30 × 20 მმ მინი გუმბათი, პლასტმასის 16 ან 19 მმ 13 მმ სოკოსებრი, პლასტმასის 16 ან 19 მმ 18 მმ კონუსური, პლასტმასის 16 ან 19 მმ 16 მმ გამჭვირვალე პლასტმასის 16 ან 19 მმ — შეკვეთით, ზამთრის ტანსაცმლისთვის 39 მმ-მდე — საღებავის კაფსულით 16 მმ — ხმოვანი სიგნალით 16 მმ —">
-        <div class="fam-media"><img src="img/p/pins.webp" alt="ქინძისთავები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/pins-m.webp" srcset="img/p/pins-m.webp 480w, img/p/pins.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="ქინძისთავები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#pins" class="fam-link">ქინძისთავები</a></h4>
           <p class="fam-short">ფოლადის, პლასტმასის, საღებავიანი და სიგნალიზაციით.</p>
@@ -1701,7 +1699,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/pins.webp" data-hero="img/p/pins.webp" alt="ქინძისთავები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -1757,10 +1755,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="lanyards" data-fam="lanyards" data-search="თოკები ფოლადის თოკები ჩიპებისთვის, 150–180 მმ. ქინძისთავები და თოკები l001 l002 l003 l004 l005 ორი მარყუჟით შავი, თეთრი 170 მმ მარყუჟი და ქინძისთავი შავი, თეთრი 170 მმ შედუღებული ვერცხლისფერი 178 მმ გამაგრებული მარყუჟით გამჭვირვალე 180 მმ სამკაულისთვის შავი, თეთრი 150 მმ">
-        <div class="fam-media"><img src="img/p/lanyards.webp" alt="თოკები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/lanyards-m.webp" srcset="img/p/lanyards-m.webp 480w, img/p/lanyards.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="თოკები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#lanyards" class="fam-link">თოკები</a></h4>
           <p class="fam-short">ფოლადის თოკები ჩიპებისთვის, 150–180 მმ.</p>
@@ -1771,7 +1769,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/lanyards.webp" data-hero="img/p/lanyards.webp" alt="თოკები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1806,7 +1804,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       </div>
     </section>
@@ -1818,7 +1816,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       </div>
       <div class="grid">
       <article class="fam" id="bottle-cable-tags" data-fam="bottle-cable-tags" data-search="ბოთლის ჩიპები თოკით ბოთლის ყელზე, ფოლადის ან პლასტმასის თოკით. ბოთლის დაცვა b001 b002 b004 b009 b010 ø50 ფოლადის, 170 მმ 8.2 mhz / 58 khz 47 × 42 × 19 ფოლადის, 175 მმ 8.2 mhz 36 × 30 × 33 ფოლადის, 175 მმ 8.2 mhz / 58 khz ø50 × 33 პლასტმასის, 160 მმ 8.2 mhz / 58 khz 37 × 30 × 36 პლასტმასის, 160 მმ 8.2 mhz / 58 khz">
-        <div class="fam-media"><img src="img/p/bottle-cable-tags.webp" alt="ბოთლის ჩიპები თოკით" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/bottle-cable-tags-m.webp" srcset="img/p/bottle-cable-tags-m.webp 480w, img/p/bottle-cable-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="ბოთლის ჩიპები თოკით" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#bottle-cable-tags" class="fam-link">ბოთლის ჩიპები თოკით</a></h4>
           <p class="fam-short">ბოთლის ყელზე, ფოლადის ან პლასტმასის თოკით.</p>
@@ -1829,7 +1827,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/bottle-cable-tags.webp" data-hero="img/p/bottle-cable-tags.webp" alt="ბოთლის ჩიპები თოკით" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1865,10 +1863,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="bottle-neck-tags" data-fam="bottle-neck-tags" data-search="ბოთლის ყელის ჩიპები რგოლი, რომელიც ბოთლის ყელზე იკეტება. ბოთლის დაცვა b016 b017 b014 რგოლი ø32 მმ ბორკილის ფორმის ø50 მმ ქამრით ø55 მმ">
-        <div class="fam-media"><img src="img/p/bottle-neck-tags.webp" alt="ბოთლის ყელის ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/bottle-neck-tags-m.webp" srcset="img/p/bottle-neck-tags-m.webp 480w, img/p/bottle-neck-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="ბოთლის ყელის ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#bottle-neck-tags" class="fam-link">ბოთლის ყელის ჩიპები</a></h4>
           <p class="fam-short">რგოლი, რომელიც ბოთლის ყელზე იკეტება.</p>
@@ -1879,7 +1877,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/bottle-neck-tags.webp" data-hero="img/p/bottle-neck-tags.webp" alt="ბოთლის ყელის ჩიპები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1905,10 +1903,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="bottle-caps" data-fam="bottle-caps" data-search="ბოთლის დამცავი თავსახურები სრულად ფარავს ბოთლის თავს, ბრენდი ჩანს. ბოთლის დაცვა b025 b021 b022 b026 საკეტი, გამჭვირვალე — 28–32 მმ თავსახური ø37 × 46 მმ — თავსახური ø43 × 80 მმ — მთლიანად ფარავს, 11 000 გაუსი 103 × 73 × 42 მმ 27–33 მმ">
-        <div class="fam-media"><img src="img/p/bottle-caps.webp" alt="ბოთლის დამცავი თავსახურები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/bottle-caps-m.webp" srcset="img/p/bottle-caps-m.webp 480w, img/p/bottle-caps.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="ბოთლის დამცავი თავსახურები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#bottle-caps" class="fam-link">ბოთლის დამცავი თავსახურები</a></h4>
           <p class="fam-short">სრულად ფარავს ბოთლის თავს, ბრენდი ჩანს.</p>
@@ -1919,7 +1917,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/bottle-caps.webp" data-hero="img/p/bottle-caps.webp" alt="ბოთლის დამცავი თავსახურები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -1953,7 +1951,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       </div>
     </section>
@@ -1965,7 +1963,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       </div>
       <div class="grid">
       <article class="fam" id="safer-boxes" data-fam="safer-boxes" data-search="დამცავი ყუთები კოსმეტიკის, სუნამოს, ელექტრონიკისა და დისკებისთვის. დამცავი ყუთები s101 s102 s103 s104 s105 s106 s107 s108 s1011 s1012 s1013 s1015 s1016 s204 s205 s206 s207 s208 s209 s210 s211 s212 s214 s215 s216 s217 s218 s219 s220 s221 s222 s223 1 dvd 192 × 144 × 16 215 × 150 × 20 2 dvd 192 × 144 × 35 215 × 150 × 39 4 dvd 192 × 144 × 55 215 × 150 × 59 თამაში (psp) 180 × 105 × 15 203 × 112 × 19 საპარსი 113 × 105 × 36 137 × 112 × 40 საპარსი 113 × 105 × 27 137 × 112 × 31 კბილის პასტა 247 × 61 × 51 254 × 86 × 55 უნივერსალური 240 × 140 × 50 255 × 147 × 55 საპარსი 125 × 112 × 40 148 × 120 × 45 საპარსი 125 × 112 × 28 148 × 120 × 32 2 cd 145 × 130 × 28 170 × 136 × 32 უნივერსალური 210 × 100.5 × 26 230 × 110 × 30 უნივერსალური 200 × 150 × 50 230 × 157.5 × 55 კოსმეტიკა 92 × 72 × 72 110 × 88 × 77 კოსმეტიკა 192 × 70 × 70 208 × 88 × 77 უნივერსალური 205 × 110 × 85 220 × 117 × 98 უნივერსალური 205 × 151 × 81 220 × 160 × 101 უნივერსალური 165 × 151 × 81 181 × 160 × 101 უნივერსალური 155 × 110 × 85 172 × 117 × 98 უნივერსალური 225 × 115 × 65 241 × 123 × 83 უნივერსალური 170 × 115 × 65 186 × 123 × 83 უნივერსალური 250 × 100 × 100 261 × 111.6 × 124 სიგარეტი 293 × 110 × 57 335 × 115 × 75 უნივერსალური 142 × 74 × 54 159 × 80 × 70 უნივერსალური 167 × 80 × 60 185 × 86 × 76 უნივერსალური 150 × 120 × 45 155 × 125 × 48 უნივერსალური 140 × 90 × 62 155 × 96 × 79 უნივერსალური 175 × 135 × 60 186 × 141 × 76 უნივერსალური 130 × 130 × 60 150 × 140 × 76 უნივერსალური 250 × 80 × 70 262.4 × 92 × 84 უნივერსალური 110 × 100 × 100 126 × 107 × 117 უნივერსალური 128 × 180 × 155 147 × 186 × 171">
-        <div class="fam-media"><img src="img/p/safer-boxes.webp" alt="დამცავი ყუთები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/safer-boxes-m.webp" srcset="img/p/safer-boxes-m.webp 480w, img/p/safer-boxes.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="დამცავი ყუთები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#safer-boxes" class="fam-link">დამცავი ყუთები</a></h4>
           <p class="fam-short">კოსმეტიკის, სუნამოს, ელექტრონიკისა და დისკებისთვის.</p>
@@ -1976,7 +1974,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/safer-boxes.webp" data-hero="img/p/safer-boxes.webp" alt="დამცავი ყუთები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -2073,10 +2071,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="can-safers" data-fam="can-safers" data-search="ცილინდრული ყუთები ქილებისთვის: საღეჭი რეზინი, ყავა, ბავშვის საკვები. დამცავი ყუთები s501 s502 s503 s504 საღეჭი რეზინი ø70 × 86 ø74 × 102 საღეჭი რეზინი ø70 × 120 ø74 × 136 ბავშვის საკვები ø107 × 147 ø124 × 163 ბავშვის საკვები ø147 × 195 ø155 × 204">
-        <div class="fam-media"><img src="img/p/can-safers.webp" alt="ცილინდრული ყუთები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/can-safers-m.webp" srcset="img/p/can-safers-m.webp 480w, img/p/can-safers.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="ცილინდრული ყუთები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#can-safers" class="fam-link">ცილინდრული ყუთები</a></h4>
           <p class="fam-short">ქილებისთვის: საღეჭი რეზინი, ყავა, ბავშვის საკვები.</p>
@@ -2087,7 +2085,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/can-safers.webp" data-hero="img/p/can-safers.webp" alt="ცილინდრული ყუთები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -2121,10 +2119,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="small-safers" data-fam="small-safers" data-search="მცირე შეფუთვის ყუთები ბატარეების, კარტრიჯებისა და მცირე შეფუთვისთვის. დამცავი ყუთები s601 s602 s603 s604 1 ბატარეა 79.6 × 110 × 18.5 161 × 114 × 26 2 ბატარეა 79.1 × 110 × 32.2 161 × 116.5 × 42 უნივერსალური 165 × 124 × 51 244 × 130 × 60 უნივერსალური 162 × 119.7 × 27.1 248 × 123.5 × 35">
-        <div class="fam-media"><img src="img/p/small-safers.webp" alt="მცირე შეფუთვის ყუთები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/small-safers-m.webp" srcset="img/p/small-safers-m.webp 480w, img/p/small-safers.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="მცირე შეფუთვის ყუთები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#small-safers" class="fam-link">მცირე შეფუთვის ყუთები</a></h4>
           <p class="fam-short">ბატარეების, კარტრიჯებისა და მცირე შეფუთვისთვის.</p>
@@ -2135,7 +2133,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/small-safers.webp" data-hero="img/p/small-safers.webp" alt="მცირე შეფუთვის ყუთები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -2169,7 +2167,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       </div>
     </section>
@@ -2181,7 +2179,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       </div>
       <div class="grid">
       <article class="fam" id="rfid-hard-tags" data-fam="rfid-hard-tags" data-search="დაცვის ჩიპები rfid-ით ჩვეულებრივი დაცვა და rfid ერთ ჩიპში. rfid სისტემები rit01 rit02 rit03 rit04 68.8 × 30.5 × 20.5 65 × 25 × 20 77 × 31 × 19 67 × 30 × 21">
-        <div class="fam-media"><img src="img/p/rfid-hard-tags.webp" alt="დაცვის ჩიპები RFID-ით" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rfid-hard-tags-m.webp" srcset="img/p/rfid-hard-tags-m.webp 480w, img/p/rfid-hard-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="დაცვის ჩიპები RFID-ით" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rfid-hard-tags" class="fam-link">დაცვის ჩიპები RFID-ით</a></h4>
           <p class="fam-short">ჩვეულებრივი დაცვა და RFID ერთ ჩიპში.</p>
@@ -2192,7 +2190,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rfid-hard-tags.webp" data-hero="img/p/rfid-hard-tags.webp" alt="დაცვის ჩიპები RFID-ით" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -2230,10 +2228,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="rfid-pins" data-fam="rfid-pins" data-search="rfid ქინძისთავები ქინძისთავი ჩაშენებული rfid ჩიპით. rfid სისტემები rip01 rip02 კვადრატული 41 × 23 × 25 თეთრი, შავი მრგვალი 35 × 35 × 25 თეთრი, შავი">
-        <div class="fam-media"><img src="img/p/rfid-pins.webp" alt="RFID ქინძისთავები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rfid-pins-m.webp" srcset="img/p/rfid-pins-m.webp 480w, img/p/rfid-pins.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="RFID ქინძისთავები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rfid-pins" class="fam-link">RFID ქინძისთავები</a></h4>
           <p class="fam-short">ქინძისთავი ჩაშენებული RFID ჩიპით.</p>
@@ -2244,7 +2242,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rfid-pins.webp" data-hero="img/p/rfid-pins.webp" alt="RFID ქინძისთავები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -2268,10 +2266,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="rfid-alarm-tags" data-fam="rfid-alarm-tags" data-search="rfid სიგნალიზაციის ჩიპები ჩიპი ფოლადის თოკით და სიგნალიზაციით. rfid სისტემები riat001 riat011 89 × 37 × 16.5 175 ან 1500 მმ 82 × 42 × 23 200 მმ">
-        <div class="fam-media"><img src="img/p/rfid-alarm-tags.webp" alt="RFID სიგნალიზაციის ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rfid-alarm-tags-m.webp" srcset="img/p/rfid-alarm-tags-m.webp 480w, img/p/rfid-alarm-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="RFID სიგნალიზაციის ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rfid-alarm-tags" class="fam-link">RFID სიგნალიზაციის ჩიპები</a></h4>
           <p class="fam-short">ჩიპი ფოლადის თოკით და სიგნალიზაციით.</p>
@@ -2282,7 +2280,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rfid-alarm-tags.webp" data-hero="img/p/rfid-alarm-tags.webp" alt="RFID სიგნალიზაციის ჩიპები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -2306,10 +2304,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="rfid-special-tags" data-fam="rfid-special-tags" data-search="სპეციალური rfid ჩიპები ბოთლებისთვის, ბლისტერებისთვის, ყუთებისა და ქილებისთვის. rfid სისტემები rib001 rit088 risw001 rims003 ბოთლი (თოკი 175 მმ) ø50 × 33 მმ ბლისტერი 48 × 42 × 19 მმ, ყვითელი ყუთის შესაკრავი (თოკი 100 სმ) ø72 × 56 მმ ქილა: რძის ფხვნილი, ყავა ø102 / ø128 × 35 მმ">
-        <div class="fam-media"><img src="img/p/rfid-special-tags.webp" alt="სპეციალური RFID ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rfid-special-tags-m.webp" srcset="img/p/rfid-special-tags-m.webp 480w, img/p/rfid-special-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="სპეციალური RFID ჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rfid-special-tags" class="fam-link">სპეციალური RFID ჩიპები</a></h4>
           <p class="fam-short">ბოთლებისთვის, ბლისტერებისთვის, ყუთებისა და ქილებისთვის.</p>
@@ -2320,7 +2318,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rfid-special-tags.webp" data-hero="img/p/rfid-special-tags.webp" alt="სპეციალური RFID ჩიპები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -2354,10 +2352,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="uhf-labels" data-fam="uhf-labels" data-search="uhf rfid ეტიკეტები 33 ფორმა და ზომა — ტანსაცმლის, საწყობისა და ლოჯისტიკისთვის. rfid სისტემები 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 nxp u9/u9xe rid4216u-1 42 × 16 riw4418 44 × 18 nxp u9/u9xe rid4216u-2 42 × 16 riw4418 44 × 18 nxp u9/u9xe rid4015u 40 × 15 riw4418 44 × 18 nxp u9/u9xe ridr12u ø12 riwr16 ø16 nxp u9/u9xe rid7017-1 70 × 17 riw7321 73 × 21 nxp u9/u9xe rid2412 24 × 12 riw2715 27 × 15 nxp u9/u9xe rid3010 30 × 10 riw3313 33 × 13 nxp u9/u9xe rid4545 45 × 45 riw5050 50 × 50 nxp u9/u9xe rid5030u 50 × 30 riw5333 53 × 33 nxp u9/u9xe rid7014u 70 × 14 riw7321 73 × 21 nxp u9/u9xe rij7010 70 × 10 მხოლოდ თეთრი ეტიკეტი — nxp u9/u9xe rid933 93 × 3 riw986 98 × 6 nxp u9/u9xe rid933 93 × 3 riw1156 115 × 6 nxp u9/u9xe rid958 95 × 8 riw9810 98 × 10 nxp u9/u9xe rid9424 94 × 24 riw9827 98 × 27 nxp u9/u9xe rid7017-2 70 × 17 riw7321 73 × 21 nxp u9/u9xe ric4216u 42 × 16 — 60 × 30 kaluway 3d (ერთჯერადი ჩაწერა) rid4545k 45 × 45 riw5050 50 × 50 impinj m4e/qt 3d rid4545h 45 × 45 riw5050 50 × 50 qmars 7igb 3d rid4545q 45 × 45 riw5050 50 × 50 qmars 7igb 3d rid6626 66 × 26 riw7030 70 × 30 impinj r6p rid4015r 40 × 15 riw4418 44 × 18 impinj r6p ridr12r ø12 riwr16 ø16 impinj r6p rid7014r 70 × 14 riw7321 73 × 21 impinj r6p rid5030r 50 × 30 riw5333 53 × 33 impinj r6p rid1256 125 × 6 riw1309 130 × 9 impinj m730/750 rid5030m 50 × 30 riw5333 53 × 33 impinj m730/750 rid7014m 70 × 14 riw7321 73 × 21 impinj m730/750 rid4216m 42 × 16 riw4418 44 × 18 impinj m780/781 rid5030m 50 × 30 riw5333 53 × 33 impinj m780/781 rid7014m 70 × 14 riw7321 73 × 21 impinj m780/781 rid4216m 42 × 16 riw4418 44 × 18 impinj m780/781 rid4848 48 × 48 riw5252 52 × 52">
-        <div class="fam-media"><img src="img/p/uhf-labels.webp" alt="UHF RFID ეტიკეტები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/uhf-labels-m.webp" srcset="img/p/uhf-labels-m.webp 480w, img/p/uhf-labels.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="UHF RFID ეტიკეტები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#uhf-labels" class="fam-link">UHF RFID ეტიკეტები</a></h4>
           <p class="fam-short">33 ფორმა და ზომა — ტანსაცმლის, საწყობისა და ლოჯისტიკისთვის.</p>
@@ -2368,7 +2366,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/uhf-labels.webp" data-hero="img/p/uhf-labels.webp" alt="UHF RFID ეტიკეტები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -2465,10 +2463,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="hf-labels" data-fam="hf-labels" data-search="hf და nfc ეტიკეტები მცირე მანძილზე წასაკითხი: nfc, ბიბლიოთეკა, დოკუმენტები. rfid სისტემები ø22 ø27 26 × 11 38 × 22 52 × 15 45 × 45 76 × 45 ø21 76 × 45 ø35 37 × 22 52 × 15 18 × 8 26 × 11 ø15 ø33 15 × 15 45 × 45 76 × 45 ø25 37 × 22 fm11rf08 / m1 / uid riwr25f / riwr25m / riwr25u iso 14443a fm11rf08 / m1 riwr30f / riwr30m iso 14443a fm11rf08 / m1 riw3015f-1 / riw3015m iso 14443a fm11rf08 / m1 riw4025f / riw4025m iso 14443a fm11rf08 / m1 riw5518f-1 / riw5518m iso 14443a fm11rf08 / m1 riw5050f / riw5050m iso 14443a fm11rf08 / m1 riw8654f-1 / riw8654m iso 14443a ntag213 / f8213 riwr25n / riwr25 iso 14443a (nfc) ntag213 / f8213 riw8654n / riw8654f-2 iso 14443a (nfc) ntag213 / f8213 riwr40n / riwr40f iso 14443a (nfc) ntag213 / f8213 riw4025n / riw4025f iso 14443a (nfc) ntag213 / f8213 riw5518n / riw5518f-2 iso 14443a (nfc) ntag213 / f8213 riw1121n / riw1121f iso 14443a (nfc) ntag213 / f8213 riw3015n / riw3015f-2 iso 14443a (nfc) ntag213 / f8213 riwr18n / riwr18f iso 14443a (nfc) i code x/x2 / f01n riwr36i / riwr36f iso 15693 i code x/x2 / f01n riw1818i / riw1818f iso 15693 i code x/x2 / f01n riw5050i / riw5050f iso 15693 i code x/x2 / f01n riw8654i / riw8654f iso 15693 i code x/x2 / f01n riwr28i / riwr28f iso 15693 i code x/x2 / f01n riw4025i / riw4025f iso 15693">
-        <div class="fam-media"><img src="img/p/hf-labels.webp" alt="HF და NFC ეტიკეტები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/hf-labels-m.webp" srcset="img/p/hf-labels-m.webp 480w, img/p/hf-labels.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="HF და NFC ეტიკეტები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#hf-labels" class="fam-link">HF და NFC ეტიკეტები</a></h4>
           <p class="fam-short">მცირე მანძილზე წასაკითხი: NFC, ბიბლიოთეკა, დოკუმენტები.</p>
@@ -2479,7 +2477,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/hf-labels.webp" data-hero="img/p/hf-labels.webp" alt="HF და NFC ეტიკეტები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -2551,10 +2549,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="rfid-clothing" data-fam="rfid-clothing" data-search="rfid ტანსაცმლის ეტიკეტები ქაღალდის, ქსოვილის და პლასტმასის ჩამოსაკიდები. rfid სისტემები ril01 ril02 ril03 ril08 rit05 ჩამოსაკიდი ეტიკეტი 100 × 40 მმ ქაღალდი nxp u9 ჩამოსაკიდი ეტიკეტი 40 × 110 მმ ქაღალდი nxp u7/u8 ტანსაცმლის ეტიკეტი 30 × 60 მმ pet nxp u7/u8 ნაკერი, რეცხვაგამძლე; იკითხება 6.5 მ-მდე 70 × 15 მმ პოლიესტერი, ბამბა nxp ucode 8 პლასტმასის ჩამოსაკიდი; იკითხება 8 მ-მდე 92 × 28 × 4 მმ abs სურვილით">
-        <div class="fam-media"><img src="img/p/rfid-clothing.webp" alt="RFID ტანსაცმლის ეტიკეტები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rfid-clothing-m.webp" srcset="img/p/rfid-clothing-m.webp 480w, img/p/rfid-clothing.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="RFID ტანსაცმლის ეტიკეტები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rfid-clothing" class="fam-link">RFID ტანსაცმლის ეტიკეტები</a></h4>
           <p class="fam-short">ქაღალდის, ქსოვილის და პლასტმასის ჩამოსაკიდები.</p>
@@ -2565,7 +2563,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rfid-clothing.webp" data-hero="img/p/rfid-clothing.webp" alt="RFID ტანსაცმლის ეტიკეტები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -2601,10 +2599,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="nfc-tags" data-fam="nfc-tags" data-search="nfc ტეგები ტელეფონის მიდებით ხსნის ბმულს. ø25 და ø30 მმ. rfid სისტემები ntag213 ntag215 ntag216 144 ბაიტი ø25 / ø30 მმ 504 ბაიტი ø25 / ø30 მმ 888 ბაიტი ø25 / ø30 მმ">
-        <div class="fam-media"><img src="img/p/nfc-tags.webp" alt="NFC ტეგები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/nfc-tags-m.webp" srcset="img/p/nfc-tags-m.webp 480w, img/p/nfc-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="NFC ტეგები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#nfc-tags" class="fam-link">NFC ტეგები</a></h4>
           <p class="fam-short">ტელეფონის მიდებით ხსნის ბმულს. Ø25 და Ø30 მმ.</p>
@@ -2615,7 +2613,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/nfc-tags.webp" data-hero="img/p/nfc-tags.webp" alt="NFC ტეგები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -2645,10 +2643,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="rfid-cards" data-fam="rfid-cards" data-search="rfid ბარათები დაშვების, სასტუმროსა და ლოიალობის ბარათები. rfid სისტემები ncp01 85.5 × 54 × 0.9 მმ 125 khz ან 13.56 mhz 1–10 სმ">
-        <div class="fam-media"><img src="img/p/rfid-cards.webp" alt="RFID ბარათები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rfid-cards-m.webp" srcset="img/p/rfid-cards-m.webp 480w, img/p/rfid-cards.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="RFID ბარათები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rfid-cards" class="fam-link">RFID ბარათები</a></h4>
           <p class="fam-short">დაშვების, სასტუმროსა და ლოიალობის ბარათები.</p>
@@ -2658,7 +2656,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">დეტალები <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rfid-cards.webp" data-hero="img/p/rfid-cards.webp" alt="RFID ბარათები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -2678,10 +2676,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="rfid-readers" data-fam="rfid-readers" data-search="rfid მკითხველები ხელის, სტაციონარული და სამაგიდო მკითხველები. rfid სისტემები rirw05 rirw06 rirw07 rirw04a ხელის, bluetooth-ით 282 × 117.5 × 32 მმ, 334 გ android / ios, 1.77&quot; ეკრანი, 5 200 mah ბატარეა, შტრიხკოდის სკანერი ხელის, android 11 164.2 × 80 × 24.3 მმ, 654 გ 5.2&quot; ეკრანი, 8 000 mah, impinj e710, 10 მ-ზე მეტი სტაციონარული, 4 ანტენის 102.8 × 102.8 × 28 მმ, 329 გ impinj e710 / r2000, rs-232 / rj45, −25…65 °c სამაგიდო, usb 320 × 360 × 19 მმ, 1 კგ 840–960 mhz, 40-მდე ეტიკეტი ერთად">
-        <div class="fam-media"><img src="img/p/rfid-readers.webp" alt="RFID მკითხველები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rfid-readers-m.webp" srcset="img/p/rfid-readers-m.webp 480w, img/p/rfid-readers.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="RFID მკითხველები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rfid-readers" class="fam-link">RFID მკითხველები</a></h4>
           <p class="fam-short">ხელის, სტაციონარული და სამაგიდო მკითხველები.</p>
@@ -2692,7 +2690,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rfid-readers.webp" data-hero="img/p/rfid-readers.webp" alt="RFID მკითხველები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -2726,10 +2724,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="rfid-printer" data-fam="rfid-printer" data-search="rfid პრინტერი ბეჭდავს და წერს rfid ეტიკეტებს. rfid სისტემები rirw-03 203 dpi (ან 300 dpi) 104 მმ-მდე 356 მმ / წმ">
-        <div class="fam-media"><img src="img/p/rfid-printer.webp" alt="RFID პრინტერი" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/rfid-printer-m.webp" srcset="img/p/rfid-printer-m.webp 480w, img/p/rfid-printer.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="RFID პრინტერი" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#rfid-printer" class="fam-link">RFID პრინტერი</a></h4>
           <p class="fam-short">ბეჭდავს და წერს RFID ეტიკეტებს.</p>
@@ -2739,7 +2737,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">დეტალები <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/rfid-printer.webp" data-hero="img/p/rfid-printer.webp" alt="RFID პრინტერი" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -2755,7 +2753,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       </div>
     </section>
@@ -2767,7 +2765,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       </div>
       <div class="grid">
       <article class="fam" id="animal-ear-tags" data-fam="animal-ear-tags" data-search="ცხოველის rfid საყურეები ელექტრონული საყურეები პირუტყვისთვის. ცხოველების იდენტიფიკაცია rif01 rif05 rif06 rif07 28 × 23 / 30 × 12 134.2 khz, iso 11784 / 11785 ყვითელი 30 × 25 / 30 × 12.5 uhf 860–960 mhz, 2–6 მ ყვითელი 30 × 25 / 30 × 12.8 uhf 860–960 mhz, 2–6 მ ნარინჯისფერი 28 × 23 / 55 × 50 uhf 860–960 mhz, 2–6 მ ყვითელი">
-        <div class="fam-media"><img src="img/p/animal-ear-tags.webp" alt="ცხოველის RFID საყურეები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/animal-ear-tags-m.webp" srcset="img/p/animal-ear-tags-m.webp 480w, img/p/animal-ear-tags.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="ცხოველის RFID საყურეები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#animal-ear-tags" class="fam-link">ცხოველის RFID საყურეები</a></h4>
           <p class="fam-short">ელექტრონული საყურეები პირუტყვისთვის.</p>
@@ -2778,7 +2776,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">ყველა მოდელი <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/animal-ear-tags.webp" data-hero="img/p/animal-ear-tags.webp" alt="ცხოველის RFID საყურეები" width="720" height="540" loading="lazy" decoding="async"></figure>
           </div>
@@ -2812,10 +2810,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </details>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       <article class="fam" id="animal-microchips" data-fam="animal-microchips" data-search="ცხოველის მიკროჩიპები ბრინჯის მარცვლის ზომის ჩიპი, შპრიცით. ცხოველების იდენტიფიკაცია rif14 2.12 × 12 / 1.4 × 8 / 1.25 × 7 მმ 134.2 khz, iso 11784 / 11785">
-        <div class="fam-media"><img src="img/p/animal-microchips.webp" alt="ცხოველის მიკროჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <div class="fam-media"><img src="img/p/animal-microchips-m.webp" srcset="img/p/animal-microchips-m.webp 480w, img/p/animal-microchips.webp 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="ცხოველის მიკროჩიპები" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="#animal-microchips" class="fam-link">ცხოველის მიკროჩიპები</a></h4>
           <p class="fam-short">ბრინჯის მარცვლის ზომის ჩიპი, შპრიცით.</p>
@@ -2825,7 +2823,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             <span class="fam-go" aria-hidden="true">დეტალები <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
-        <div class="fam-detail" hidden>
+        <template class="fam-tpl"><div class="fam-detail">
           <div class="pdp-media">
             <figure class="pdp-main"><img src="img/p/animal-microchips.webp" data-hero="img/p/animal-microchips.webp" alt="ცხოველის მიკროჩიპები" width="720" height="540" loading="lazy" decoding="async"></figure>
           <div class="pdp-thumbs">
@@ -2846,7 +2844,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
             </div>
             <p class="pdp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>სხვა მოდელი, ზომა ან ფერი გჭირდებათ? მოგვწერეთ — შეკვეთით ჩამოვიტანთ ან დავამზადებთ.</span></p>
           </div>
-        </div>
+        </div></template>
       </article>
       </div>
     </section>
@@ -3086,17 +3084,6 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
     reveal.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* Hero image follows the pointer a little */
-  var art = $('#hero-art');
-  if (art && canHover && !reduceMotion) {
-    var img = $('img', art);
-    $('.hero').addEventListener('pointermove', function (e) {
-      var r = art.getBoundingClientRect();
-      var x = (e.clientX - (r.left + r.width / 2)) / r.width, y = (e.clientY - (r.top + r.height / 2)) / r.height;
-      img.style.transform = 'translate(' + (x * -14).toFixed(1) + 'px,' + (y * -10).toFixed(1) + 'px)';
-    });
-    $('.hero').addEventListener('pointerleave', function () { img.style.transform = ''; });
-  }
 
   /* ---------- Catalogue: tabs, search, cards ---------- */
   var tabsBox = $('#tabs'), tabsInd = tabsBox ? $('.tabs-indicator', tabsBox) : null;
@@ -3214,8 +3201,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
   function openDialog(id, push, opener) {
     var card = document.getElementById(id); if (!card || !card.classList.contains('fam')) return;
     if (dlg.open) { pushed = false; dlg.close(); }
-    var det = $('.fam-detail', card); if (!det) return;
-    dlgBody.appendChild(det); det.hidden = false;
+    var tpl = $('template.fam-tpl', card); if (!tpl) return;
+    dlgBody.textContent = '';
+    var det = tpl.content.firstElementChild.cloneNode(true);
+    dlgBody.appendChild(det);
     var t = $('.pdp-title', det); if (t) t.id = 'pdp-title';
     var first = $('.vopt', det); if (first) selectVariant(det, first, false);
     var main = $('.pdp-main img', det); showImage(det, main.getAttribute('data-hero'));
@@ -3230,11 +3219,8 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
   }
   function closeDialog() { if (dlg.open) dlg.close(); }
   dlg.addEventListener('close', function () {
-    var det = $('.fam-detail', dlgBody), id = openId;
-    if (det && id) {
-      var t = $('.pdp-title', det); if (t) t.removeAttribute('id');
-      det.hidden = true; document.getElementById(id).appendChild(det);
-    }
+    var id = openId;
+    dlgBody.textContent = '';
     openId = null; root.classList.remove('dialog-open');
     if (pushed) { pushed = false; history.back(); }
     else if (id && location.hash === '#' + id) history.replaceState(null, '', location.pathname + location.search);
