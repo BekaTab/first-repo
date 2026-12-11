@@ -162,7 +162,7 @@ function card(f) {
       <article class="fam" id="${f.id}" data-fam="${f.id}" data-search="${esc(search)}">
         <div class="fam-media"><img src="${src(f.hero).replace('.webp', '-m.webp')}" srcset="${src(f.hero).replace('.webp', '-m.webp')} 480w, ${src(f.hero)} 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="${esc(f.name)}" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true">${I.I_CHECK}</span></div>
         <div class="fam-body">
-          <h4 class="fam-name"><a href="#${f.id}" class="fam-link">${f.name}</a></h4>
+          <h4 class="fam-name"><a href="p/${f.id}" class="fam-link">${f.name}</a></h4>
           <p class="fam-short">${f.short}</p>
 ${options(f)}
           <div class="fam-foot">
@@ -200,6 +200,9 @@ const ld = {
       logo: SITE + 'icon-512.png',
       image: [SITE + 'og-image.jpg'],
       telephone: strip(C.PHONE),
+      contactPoint: { '@type': 'ContactPoint', telephone: strip(C.PHONE), contactType: 'sales', areaServed: 'GE', availableLanguage: 'ka' },
+      hasMap: 'https://www.google.com/maps?q=Tbilisi%2C%20Georgia',
+      slogan: 'პირდაპირი მომწოდებლები თურქეთსა და ჩინეთში',
       priceRange: '₾',
       currenciesAccepted: 'GEL',
       address: { '@type': 'PostalAddress', addressLocality: 'თბილისი', addressRegion: 'თბილისი', addressCountry: 'GE' },
@@ -213,28 +216,21 @@ const ld = {
           '@type': 'OfferCatalog',
           name: c.name,
           url: SITE + '#' + c.id,
-          itemListElement: families.filter(f => f.cat === c.id).map(f => ({ '@type': 'Offer', availability: 'https://schema.org/InStock', itemOffered: { '@id': SITE + '#' + f.id } })),
+          itemListElement: families.filter(f => f.cat === c.id).map(f => ({ '@type': 'Offer', availability: 'https://schema.org/InStock', itemOffered: { '@type': 'Product', name: strip(f.name), url: SITE + 'p/' + f.id, '@id': SITE + 'p/' + f.id + '#product' } })),
         })),
       },
     },
     { '@type': 'WebSite', '@id': SITE + '#website', url: SITE, name: 'tags.ge', inLanguage: 'ka', publisher: { '@id': SITE + '#business' } },
     {
       '@type': 'WebPage', '@id': SITE + '#webpage', url: SITE, inLanguage: 'ka',
-      name: 'მაღაზიის დაცვის სისტემები და ტანსაცმლის ჩიპები — tags.ge',
+      name: 'მაღაზიის დაცვის სისტემები და ტანსაცმლის ჩიპები საქართველოში | tags.ge',
       isPartOf: { '@id': SITE + '#website' }, about: { '@id': SITE + '#business' },
       primaryImageOfPage: { '@type': 'ImageObject', url: SITE + 'og-image.jpg', width: 1200, height: 630 },
     },
-    ...families.map(f => ({
-      '@type': 'ProductGroup',
-      '@id': SITE + '#' + f.id,
-      name: strip(f.name),
-      description: f.desc,
-      image: SITE + src(f.hero),
-      category: catById[f.cat].name,
-      url: SITE + '#' + f.id,
-      productGroupID: f.id,
-      ...(hasModelCol(f) ? { hasVariant: f.rows.map(r => ({ '@type': 'Product', sku: strip(r.m), name: strip(f.name + ' ' + r.m) })) } : {}),
-    })),
+    {
+      '@type': 'ItemList', '@id': SITE + '#catalog', name: 'tags.ge — კატალოგი', numberOfItems: families.length,
+      itemListElement: families.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: strip(f.name), url: SITE + 'p/' + f.id })),
+    },
   ],
 };
 
@@ -251,18 +247,8 @@ const rep = {
 let html = fs.readFileSync(__dirname + '/template.html', 'utf8');
 html = html.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => { if (!(k in rep)) throw new Error('missing ' + k); return rep[k]; });
 fs.writeFileSync(OUT, html);
-// sitemap with the product photos (Google image sitemap extension)
-const today = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(require('path').join(require('path').dirname(OUT), 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>${SITE}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>${SITE}og-image.jpg</image:loc></image:image>
-${families.map(f => `    <image:image><image:loc>${SITE}${src(f.hero)}</image:loc></image:image>`).join('\n')}
-  </url>
-</urlset>
-`);
-console.log('wrote', OUT, (html.length / 1024).toFixed(1) + ' KB,', families.length, 'families,', rep.MODEL_COUNT, 'variants,', Object.keys(imgs).length, 'images mapped');
+const seo = require('./seo.cjs')({
+  families, categories, catById, imgs, C, I, logo, keep, variants, esc, strip, SITE,
+  outDir: require('path').dirname(OUT), templateHtml: fs.readFileSync(__dirname + '/template.html', 'utf8'),
+});
+console.log('wrote', OUT, (html.length / 1024).toFixed(1) + ' KB,', families.length, 'families,', rep.MODEL_COUNT, 'variants,', Object.keys(imgs).length, 'images mapped;', seo.pages, 'product pages,', seo.sitemapUrls, 'sitemap URLs');

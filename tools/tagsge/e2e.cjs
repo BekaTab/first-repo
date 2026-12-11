@@ -26,7 +26,7 @@ const ok = (cond, msg) => { if (cond) { pass++; } else { fail++; console.log('FA
     about: !!document.querySelector('#about .howto .steps'),
     nav: [...document.querySelectorAll('#nav-pill a')].map(a => a.getAttribute('href')).join(' '),
     note: document.querySelector('.catalog-note .note-title').textContent,
-    jsonld: (() => { try { const j = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent); return j['@graph'].filter(x => x['@type'] === 'ProductGroup').length; } catch (e) { return -1; } })(),
+    jsonld: (() => { try { const j = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent); const l = j['@graph'].find(x => x['@type'] === 'ItemList'); return l ? l.itemListElement.filter(i => /^https:\/\/tags\.ge\/p\/[a-z0-9-]+$/.test(i.url)).length : 0; } catch (e) { return -1; } })(),
   }));
   ok(s.h1 === 1, 'one h1');
   ok(s.fams === 42, 'families 42, got ' + s.fams);
@@ -37,7 +37,7 @@ const ok = (cond, msg) => { if (cond) { pass++; } else { fail++; console.log('FA
   ok(s.about, 'about steps present');
   ok(s.nav === '#catalog #technology #about #contact', 'nav links: ' + s.nav);
   ok(/კატალოგში არ არის/.test(s.note), 'catalog note text');
-  ok(s.jsonld === 42, 'ProductGroup JSON-LD x42, got ' + s.jsonld);
+  ok(s.jsonld === 42, 'catalogue ItemList with 42 product page URLs, got ' + s.jsonld);
 
   // every product image (cards, main images, thumbnails, row images) loads
   const urls = await p.evaluate(() => [...new Set([...document.querySelectorAll('.fam img, .pdp-thumb, tr[data-src]')].map(e => e.getAttribute('src') || e.getAttribute('data-src')))]);

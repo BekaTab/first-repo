@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>მაღაზიის დაცვის სისტემები და ტანსაცმლის ჩიპები — tags.ge</title>
+<title>მაღაზიის დაცვის სისტემები და ტანსაცმლის ჩიპები საქართველოში | tags.ge</title>
 <meta name="description" content="მაღაზიის დაცვის სისტემები: RF, AM და RFID ანტენები, ტანსაცმლის ჩიპები, დამცავი სტიკერები და ჩიპის მოსახსნელი მაგნიტები. პირდაპირ მწარმოებლებისგან, მონტაჟით მთელ საქართველოში.">
 <meta name="keywords" content="ანტიქურდული სისტემები, ტანსაცმლის ჩიპები, დამცავი სტიკერები, მაგნიტური ჩიპები, ჩიპის მოსახსნელი მაგნიტი, ანტიქურდული ანტენები, მაღაზიის სიგნალიზაცია, პლასტმასის ჩიპები, სენსორული სტიკერები, მოპარვის საწინააღმდეგო სისტემები, პროდუქციის დაცვა ქურდობისგან, დეტაჩერი, სტიკერის დეაქტივატორი, RF ანტენა, AM ანტენა, RFID, მრავალჯერადი ჩიპები, EAS სისტემა, tags.ge">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -163,12 +163,14 @@ html.menu-open{overflow:hidden}
 
 /* services */
 .services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(40px,5vw,64px);padding:0;list-style:none}
-.service{position:relative;overflow:hidden;padding:22px 22px 24px;border-radius:20px;background:#fff;border:1px solid rgba(11,13,18,.06);box-shadow:0 1px 2px rgba(16,24,40,.04);transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
+.service{position:relative;isolation:isolate;overflow:hidden;padding:22px 22px 24px;border-radius:20px;background:linear-gradient(155deg,color-mix(in srgb,var(--c) 12%,#fff) 0%,color-mix(in srgb,var(--c) 5%,#fff) 55%,#fff 100%);border:1px solid color-mix(in srgb,var(--c) 16%,transparent);box-shadow:0 1px 2px rgba(16,24,40,.04);transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
+.service::after{content:"";position:absolute;z-index:-1;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 20%,transparent),transparent);pointer-events:none;transition:transform .6s var(--ease)}
+.service:hover::after{transform:scale(1.25)}
 .service::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--c),transparent);transform:scaleX(.18);transform-origin:0 50%;transition:transform .6s var(--ease)}
 .service:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--c) 28%,transparent);box-shadow:0 24px 44px -24px color-mix(in srgb,var(--c) 55%,transparent)}
 .service:hover::before{transform:scaleX(1)}
 .service-num{position:absolute;top:18px;right:20px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--c) 80%,#000);opacity:.5}
-.service-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--c) 11%,#fff);color:var(--c);transition:transform .45s var(--ease)}
+.service-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#fff;color:var(--c);box-shadow:0 8px 18px -10px color-mix(in srgb,var(--c) 65%,transparent);transition:transform .45s var(--ease)}
 .service-icon svg{width:24px;height:24px}
 .service:hover .service-icon{transform:rotate(-8deg) scale(1.08)}
 .service-title{margin-top:16px;font-size:16px;font-weight:600;line-height:1.35}
@@ -998,8 +1000,21 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
     if (next) { e.preventDefault(); next.focus(); selectVariant($('.fam-detail', dlgBody), next, true); }
   });
   $$('.fam-link').forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); openDialog(a.getAttribute('href').slice(1), true, a); });
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;   /* new tab: the product's own page */
+      e.preventDefault(); openDialog(a.closest('.fam').id, true, a);
+    });
   });
+  /* Product pages link here with ?add=<family>&m=<model>: put it on the request list */
+  (function () {
+    var q = new URLSearchParams(location.search), add = q.get('add');
+    if (!add || famIds.indexOf(add) < 0) return;
+    var m = q.get('m') || '', i = find(add);
+    if (i < 0) { items.push({ id: add, name: $('.fam-name', document.getElementById(add)).textContent.trim(), models: [] }); i = items.length - 1; }
+    if (m && items[i].models.indexOf(m) < 0) items[i].models.push(m);
+    save(); render();
+    history.replaceState(null, '', location.pathname + (location.hash || '#contact'));
+  })();
   render();
 
   window.addEventListener('hashchange', function () {

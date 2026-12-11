@@ -6,14 +6,19 @@ Plain HTML, CSS and JavaScript with no dependencies. Open `index.html` in a brow
 
 ```
 tagsge/
-├── index.html          the whole site: HTML, CSS (in <style>), JS (at the end), Schema.org JSON-LD
-├── img/p/              product photos (WebP): <family>.webp (720×540) and <family>-s.webp thumbnails (160×120)
+├── index.html          the home page: HTML, CSS (in <style>), JS (at the end), Schema.org JSON-LD
+├── p/<id>.html         one page per product family (42), served as tags.ge/p/<id>
+├── assets/site.css     the home page's CSS, shared by the product pages
+├── img/p/              product photos (WebP): 720×540, 480×360 card copies (-m) and 160×120 thumbnails (-s)
 ├── img/                hero image (hero-family.svg) and logo files
 ├── og-image.jpg        1200×630 social preview (Facebook, Messenger, LinkedIn, Telegram)
 ├── favicon.svg / favicon.ico / apple-touch-icon.png / icon-192.png / icon-512.png
 ├── site.webmanifest
-├── robots.txt, sitemap.xml (includes every product photo)
-└── vercel.json         security headers and image caching for a Vercel deployment
+├── sitemap.xml         home page and every product page, with their photos
+├── robots.txt          open to search engines and AI assistants (GPTBot, PerplexityBot, ClaudeBot, Google-Extended…)
+├── llms.txt            short plain-text summary of the business and catalogue for AI assistants
+├── llms-full.txt       the same with every model and its specs
+└── vercel.json         security headers and caching for a Vercel deployment
 ```
 
 `index.html` is generated from the sources in `tools/tagsge/` at the repository root (see "Editing the catalogue" below). Small text fixes can still be made directly in `index.html`.
@@ -77,15 +82,15 @@ The form asks for name and phone (required), shop or company, email and a commen
 - **To receive submissions by e-mail instead**, set `data-endpoint` to a form service once there is an address. For example, with FormSubmit (free, no account): `data-endpoint="https://formsubmit.co/ajax/<your address>"`. The first submission sends an activation e-mail to that address; confirm it once. Any service that accepts a JSON POST and returns `{ "success": true }` works.
 - A hidden honeypot field (`_gotcha`) filters out simple spam bots.
 
-## SEO
+## SEO and AI search (GEO)
 
-- One `<h1>`, semantic sections, Georgian `lang="ka"`, canonical `https://tags.ge/`.
-- Plain wording Georgian shops use (ჩიპი, მაგნიტი, სტიკერი, დეაქტივატორი, ანტენა). The word „ანტიქურდული“ is not shown anywhere; search terms that contain it are kept only in the keywords meta and the JSON-LD `knowsAbout` list.
-- JSON-LD `@graph`: `LocalBusiness` + `WholesaleStore` (with an `OfferCatalog` per category), `WebSite`, `WebPage` and one `ProductGroup` per family with its models as `hasVariant` (SKU = model number).
-- All product text is in the page itself (the product windows are hidden blocks inside each card), so search engines read every model number.
-- `sitemap.xml` lists every product photo. Open Graph and Twitter cards, `robots.txt`, manifest, favicons.
-- To show Google product rich results (price in search results), add an `offers` block with a price in GEL to the products. Google requires a price for those.
-- After launch: verify the domain in Google Search Console, submit `https://tags.ge/sitemap.xml`, and create a Google Business Profile with the same name, phone and address as the site.
+- **A page for every product.** Each of the 42 families has its own address (`tags.ge/p/round-tags`, `tags.ge/p/safer-boxes`…) with its own title, description, canonical link, breadcrumbs, photos, model choice, the full model table, related products and a request button that puts the chosen model on the home page form. On the home page the card links point at these pages; a normal click still opens the quick product window, a middle click opens the page.
+- One `<h1>` per page, semantic sections, Georgian `lang="ka"`, canonical URLs on `https://tags.ge/`.
+- JSON-LD: the home page has `LocalBusiness` + `WholesaleStore` (phone, contact point, map, area served, offer catalogue), `WebSite`, `WebPage` and an `ItemList` of the 42 product pages. Each product page has `BreadcrumbList`, `WebPage` and a `ProductGroup` with every model as a `Product` variant and its specs as properties.
+- `sitemap.xml` lists 43 pages and 214 photos; `robots.txt` allows everything and names the major search and AI crawlers explicitly.
+- `llms.txt` and `llms-full.txt` give AI assistants (ChatGPT, Perplexity, Claude, Gemini) a clean summary in Georgian and English, with links to every product page. They also carry the search words people use but the site itself avoids, such as „ანტიქურდული“.
+- Plain wording Georgian shops use (ჩიპი, მაგნიტი, სტიკერი, დეაქტივატორი, ანტენა). „ანტიქურდული“ is not shown on the pages; it is kept in the keywords meta, JSON-LD `knowsAbout` and `llms.txt`.
+- **Still to do by the owner:** verify `tags.ge` in Google Search Console and submit `https://tags.ge/sitemap.xml`; do the same in Bing Webmaster Tools (ChatGPT search uses Bing); create a Google Business Profile with exactly the same name, phone and address; get links from suppliers, partners and Georgian business directories. To show prices in Google results, add an `Offer` with a GEL price to the products.
 
 ## Deploy
 

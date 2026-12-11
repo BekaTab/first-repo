@@ -3,50 +3,473 @@
   <url>
     <loc>https://tags.ge/</loc>
     <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://tags.ge/og-image.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rf-antennas</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rf-antennas.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-antennas-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-antennas-rs7001.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-antennas-rs7002.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/am-antennas</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/am-antennas.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-antennas-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-antennas-am8002.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-antennas-am8005.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rfid-antennas</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rfid-antennas.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-antennas-ria09.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/round-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/round-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/round-tags-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/round-tags-t002.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/round-tags-t022.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/round-tags-t021.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/round-tags-t025.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/round-tags-t024.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/round-tags-t027.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/round-tags-t028.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/round-tags-t026.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/pencil-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/pencil-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pencil-tags-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pencil-tags-t052.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pencil-tags-t053.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pencil-tags-t055.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pencil-tags-t056.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pencil-tags-t054.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pencil-tags-t057.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pencil-tags-t059.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/flat-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/flat-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/flat-tags-t009.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/flat-tags-t050.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/flat-tags-t058.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/flat-tags-t060.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/flat-tags-t061.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/flat-tags-t062.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/special-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/special-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/special-tags-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/special-tags-t072.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/special-tags-t073.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/special-tags-t081.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/ink-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/ink-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i010.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i009.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i012.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i006.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i006-clear.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i016.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i014.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i020.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i021.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i001.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i0012.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i003.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i004.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i005.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i007.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i008.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i018.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/ink-tags-i019.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/lanyard-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/lanyard-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/lanyard-tags-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/lanyard-tags-t022.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/lanyard-tags-t085.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/optical-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/optical-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/optical-tags-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/optical-tags-o003.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/optical-tags-o006.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/optical-tags-o008.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/peg-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/peg-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/peg-tags-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/peg-tags-t075.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/am-labels</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/am-labels.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-labels-dr001.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-labels-dr002.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-labels-dr003.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-labels-dr004.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/am-special-labels</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/am-special-labels.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-special-labels-alw01.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-special-labels-alj01.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-special-labels-v4.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-special-labels-v5.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-special-labels-v6.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rf-labels</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rf-labels.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-labels-rl4040.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-labels-rl3030.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-labels-rl5050.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-labels-rl2626.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-labels-rl3040.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-labels-r40.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-labels-r33.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-labels-r50.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/clear-labels</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/clear-labels.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/clear-labels-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/clear-labels-rl1552.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/clear-labels-rl2050.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/clear-labels-rl1965.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/frozen-labels</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/frozen-labels.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/frozen-labels-nrl4040.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/frozen-labels-nrl3030.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/frozen-labels-rfl4040-p.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/custom-labels</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/custom-labels.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/custom-labels-rp01.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/custom-labels-rp03.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/custom-labels-rp04.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/custom-labels-v5.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rf-deactivators</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rf-deactivators.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-deactivators-rd002.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rf-deactivators-rd003.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/am-deactivators</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/am-deactivators.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-deactivators-ad006.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/am-deactivators-ad002.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/metal-detachers</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/metal-detachers.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/metal-detachers-d001.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/metal-detachers-d003.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/metal-detachers-d011.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/metal-detachers-d009.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/metal-detachers-d201.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/metal-detachers-d203.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/metal-detachers-d007-a.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/metal-detachers-d007-b.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/metal-detachers-d012.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/cased-detachers</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/cased-detachers.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/cased-detachers-d401.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/cased-detachers-d018.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/pins</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/pins.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-p001.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-p002.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-p005.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-p007.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-p008.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-p009.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-p011.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-p012.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-v10.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-v11.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-v12.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/pins-v13.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/lanyards</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/lanyards.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/lanyards-l001.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/lanyards-l002.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/lanyards-l003.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/lanyards-l004.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/lanyards-l005.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/bottle-cable-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/bottle-cable-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/bottle-cable-tags-b001.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/bottle-cable-tags-b002.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/bottle-cable-tags-b004.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/bottle-cable-tags-b010.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/bottle-neck-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/bottle-neck-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/bottle-neck-tags-b017.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/bottle-neck-tags-b014.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/bottle-caps</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/bottle-caps.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/bottle-caps-b021.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/bottle-caps-b022.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/bottle-caps-b026.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/safer-boxes</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/safer-boxes.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/safer-boxes-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/safer-boxes-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/safer-boxes-4.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/safer-boxes-5.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/can-safers</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/can-safers.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/can-safers-s501.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/can-safers-s502.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/can-safers-s503.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/can-safers-s504.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/small-safers</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/small-safers.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/small-safers-s601.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/small-safers-s602.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/small-safers-s603.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/small-safers-s604.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rfid-hard-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rfid-hard-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-hard-tags-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-hard-tags-rit02.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-hard-tags-rit03.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-hard-tags-rit04.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rfid-pins</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rfid-pins.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-pins-rip02.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rfid-alarm-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rfid-alarm-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-alarm-tags-riat011.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rfid-special-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rfid-special-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-special-tags-rit088.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-special-tags-risw001.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-special-tags-rims003.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/uhf-labels</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/uhf-labels.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/uhf-labels-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/uhf-labels-3.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/hf-labels</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/hf-labels.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/hf-labels-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rfid-clothing</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rfid-clothing.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-clothing-ril01.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-clothing-ril02.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-clothing-ril03.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-clothing-ril08.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/nfc-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/nfc-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/nfc-tags-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rfid-cards</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rfid-cards.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-cards-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-cards-ncp01.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rfid-readers</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rfid-readers.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-readers-rirw05.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-readers-rirw07.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/rfid-readers-rirw04a.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/rfid-printer</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/rfid-printer.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/animal-ear-tags</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/animal-ear-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/animal-ear-tags-rif05.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/animal-ear-tags-rif06.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/animal-ear-tags-rif07.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tags.ge/p/animal-microchips</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image><image:loc>https://tags.ge/img/p/animal-microchips.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/animal-microchips-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://tags.ge/img/p/animal-microchips-2.webp</image:loc></image:image>
   </url>
 </urlset>

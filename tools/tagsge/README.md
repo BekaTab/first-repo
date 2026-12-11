@@ -7,6 +7,7 @@ Sources for `tagsge/index.html`. The published site has no build step; run this 
 | `catalog.py` | the catalogue: 10 categories and 42 product families with their model tables and photo sources. Run it to write `catalog.json`. |
 | `template.html` | the page layout, CSS and JavaScript, with `{{PLACEHOLDERS}}` |
 | `build.cjs` | fills the template: product cards and windows, JSON-LD, logo, icons, flags; also writes `tagsge/sitemap.xml`. Contact placeholders (phone, email, address) are the `C` object at the top. |
+| `seo.cjs` | called by `build.cjs`: writes the 42 product pages (`p/<id>.html`), `assets/site.css`, `sitemap.xml`, `robots.txt`, `llms.txt` and `llms-full.txt` |
 | `images.json` | photo source → file name in `tagsge/img/p/` |
 | `tags.json`, `ge.json` | logo wordmark outlines |
 | `images.py` | how the product photos were made from the two PDF catalogues and the supplier's website (crop, Real-ESRGAN 4× for small photos, white background, WebP). Its inputs are not in the repository. |
