@@ -27,7 +27,7 @@ Light, minimal layout with a blue accent (`#1F5EFF`) and violet, teal and orange
 3. **კატალოგი:** a search box, a note that the catalogue shows the main models only and that anything else can be imported or made to order, category tabs, and product family cards. Each family (for example all sizes of one hard tag, or all 32 safer box sizes) is one card that opens a product window. See below.
 4. **Technologies (RF, AM, RFID):** three cards comparing frequency, how the technology works, entrance width, strengths and best use.
 5. **ჩვენს შესახებ:** experience, partnership with several of Georgia's largest retail companies, best prices, direct suppliers in **Turkey and China** (highlighted, with flags), fastest delivery, and a three-step "როგორ ვმუშაობთ" block (request → order from the factory in Turkey or China → delivery and installation).
-6. **კონტაქტი:** phone, email and address with copy buttons, the map, and the request form.
+6. **კონტაქტი:** phone (with a copy button) and address, the Google map in colour (on hover the card lifts and an "open in Google Maps" button appears), and the request form.
 
 Animations are short and calm, and all of them switch off for visitors who ask for reduced motion.
 
@@ -53,17 +53,18 @@ node build.cjs ../../tagsge/index.html
 
 `build.cjs` combines `template.html` (layout, CSS and JS), `catalog.json`, `images.json` (photo file names) into `tagsge/index.html` and writes `tagsge/sitemap.xml`. New photos go into `tagsge/img/p/` as 720×540 WebP plus a 160×120 `-s.webp` thumbnail; `images.py` is the script that produced the current set from the PDF catalogues.
 
-## Before going live: replace the placeholders
+## Contacts
 
-These values are placeholders. Change them in `tools/tagsge/build.cjs` (the `C` object at the top) and rebuild, or search and replace across `index.html`:
+Contacts live in `tools/tagsge/build.cjs` (the `C` object at the top); change them there and rebuild.
 
-| What | Placeholder | Where it appears |
+| What | Value | Where it appears |
 |---|---|---|
-| Phone (shown) | `+995 5XX XX XX XX` (the spaces are non-breaking) | mobile menu, contact section, JSON-LD `telephone` |
-| Phone (dial link) | `+9955XXXXXXXX` | every `tel:` link |
-| Email | `info@tags.ge` | mobile menu, contact section, form `data-email`, JSON-LD |
-| Address | `თბილისი, საქართველო` | contact section, JSON-LD `address` (add `streetAddress` and `postalCode`) |
-| Map | `q=Tbilisi%2C%20Georgia` | the Google Maps `<iframe>`: put the street address there |
+| Phone (shown) | `+995 577 55 38 17` (the spaces are non-breaking) | mobile menu, contact section, form error message, JSON-LD `telephone` |
+| Phone (dial link) | `+995577553817` | every `tel:` link |
+| WhatsApp | `995577553817` | the request form sends its message here (`data-whatsapp`) |
+| E-mail | none yet | add `EMAIL` back to `C` and to the contact section when the address exists |
+| Address | `თბილისი, საქართველო` (city only) | contact section, JSON-LD `address`; add the street address once it is public |
+| Map | `q=Tbilisi%2C%20Georgia` | the Google Maps `<iframe>` and the "რუკაზე გახსნა" link: put the street address there |
 | Coordinates | `41.7151`, `44.8271` | `geo.position` / `ICBM` meta tags and JSON-LD `geo` |
 
 ## Request form
@@ -72,8 +73,8 @@ In the product window, visitors tick models and press **ფასის მო�
 
 The form asks for name and phone (required), shop or company, email and a comment. Its hint invites visitors to describe products that are not in the catalogue.
 
-- **As shipped** (`data-endpoint=""`), sending the form opens the visitor's email app with a ready-made message addressed to `data-email`.
-- **To receive submissions directly**, set `data-endpoint` to a form service. For example, with FormSubmit (free, no account): `data-endpoint="https://formsubmit.co/ajax/info@tags.ge"`. The first submission sends an activation email to that address; confirm it once. Any service that accepts a JSON POST and returns `{ "success": true }` works.
+- **As shipped** (`data-endpoint=""`), sending the form opens WhatsApp with the whole request written out (name, phone, shop, products with models, comment), addressed to `data-whatsapp`. The visitor presses "send" in WhatsApp.
+- **To receive submissions by e-mail instead**, set `data-endpoint` to a form service once there is an address. For example, with FormSubmit (free, no account): `data-endpoint="https://formsubmit.co/ajax/<your address>"`. The first submission sends an activation e-mail to that address; confirm it once. Any service that accepts a JSON POST and returns `{ "success": true }` works.
 - A hidden honeypot field (`_gotcha`) filters out simple spam bots.
 
 ## SEO

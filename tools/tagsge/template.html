@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>მაღაზიის დაცვის სისტემები და ტანსაცმლის ჩიპები — tags.ge</title>
-<meta name="description" content="მაღაზიის დაცვის სისტემები: RF, AM და RFID ანტენები, ტანსაცმლის ჩიპები, დამცავი სტიკერები და ჩიპის მოსახსნელი მაგნიტები. პირდაპირ მწარმოებლისგან, მონტაჟით მთელ საქართველოში.">
+<meta name="description" content="მაღაზიის დაცვის სისტემები: RF, AM და RFID ანტენები, ტანსაცმლის ჩიპები, დამცავი სტიკერები და ჩიპის მოსახსნელი მაგნიტები. პირდაპირ მწარმოებლებისგან, მონტაჟით მთელ საქართველოში.">
 <meta name="keywords" content="ანტიქურდული სისტემები, ტანსაცმლის ჩიპები, დამცავი სტიკერები, მაგნიტური ჩიპები, ჩიპის მოსახსნელი მაგნიტი, ანტიქურდული ანტენები, მაღაზიის სიგნალიზაცია, პლასტმასის ჩიპები, სენსორული სტიკერები, მოპარვის საწინააღმდეგო სისტემები, პროდუქციის დაცვა ქურდობისგან, დეტაჩერი, სტიკერის დეაქტივატორი, RF ანტენა, AM ანტენა, RFID, მრავალჯერადი ჩიპები, EAS სისტემა, tags.ge">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://tags.ge/">
@@ -205,10 +205,11 @@ html.menu-open{overflow:hidden}
 .tabs{position:relative;display:flex;gap:0;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:36px;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .tabs::-webkit-scrollbar{display:none}
 .tabs.is-scrollable{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
-.tabs button{position:relative;z-index:1;flex:none;height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-size:14px;font-weight:500;color:var(--text-2);white-space:nowrap;transition:color .3s}
-.tabs button:hover{color:var(--text)}
-.tabs button[aria-pressed="true"]{color:#fff}
-.tabs-indicator{position:absolute;z-index:0;top:5px;left:0;height:40px;width:0;border-radius:999px;background:var(--text);transition:transform .45s var(--ease),width .45s var(--ease),opacity .25s}
+.tabs button{position:relative;z-index:1;flex:none;height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-size:14px;font-weight:500;color:var(--text-2);white-space:nowrap;transition:color .25s,background-color .25s}
+.tabs button:hover{color:var(--accent-hover);background:var(--accent-tint)}
+.tabs button[aria-pressed="true"]{color:var(--accent-hover);font-weight:600}
+.tabs button[aria-pressed="true"]:hover{background:transparent}
+.tabs-indicator{position:absolute;z-index:0;top:5px;left:0;height:40px;width:0;border-radius:999px;background:var(--accent-tint);box-shadow:inset 0 0 0 1px rgba(31,94,255,.18);transition:transform .45s var(--ease),width .45s var(--ease),opacity .25s}
 .cat + .cat{margin-top:56px}
 .cat-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px;margin-bottom:20px}
 .cat-head h3{font-size:clamp(20px,2vw,24px);font-weight:650;letter-spacing:-.015em;line-height:1.3}
@@ -452,8 +453,15 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
 .copy.copied .i-ok{opacity:1}
 @media (hover:none){.copy{opacity:1}}
 .map{position:relative;flex:1;min-height:220px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background-color:#EEF1F5;background-image:linear-gradient(rgba(11,13,18,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,13,18,.05) 1px,transparent 1px);background-size:36px 36px}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05);transition:filter .4s}
-.map:hover iframe{filter:none}
+.map{transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.map:hover{transform:translateY(-4px);border-color:rgba(31,94,255,.45);box-shadow:0 26px 50px -26px rgba(31,94,255,.6)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:transform .9s var(--ease)}
+.map:hover iframe{transform:scale(1.04)}
+.map-open{position:absolute;right:12px;bottom:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;color:var(--text);font-size:13.5px;font-weight:600;box-shadow:0 10px 24px -10px rgba(11,13,18,.45);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s var(--ease),background-color .2s,color .2s}
+.map-open svg{width:15px;height:15px}
+.map:hover .map-open,.map:focus-within .map-open{opacity:1;transform:none}
+.map-open:hover{background:var(--accent);color:#fff}
+@media (hover:none){.map-open{opacity:1;transform:none}}
 .form{padding:clamp(24px,3vw,36px);border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
 .form h3{font-size:22px;font-weight:650;letter-spacing:-.015em}
 .form-hint{margin-top:6px;font-size:14px;line-height:1.55;color:var(--muted)}
@@ -528,7 +536,6 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
     </nav>
     <div class="mobile-menu-foot">
       <a class="line" href="tel:{{PHONE_TEL}}">{{I_PHONE}}{{PHONE}}</a>
-      <a class="line" href="mailto:{{EMAIL}}">{{I_MAIL}}{{EMAIL}}</a>
       <a class="btn btn-primary btn-block" href="#contact">ფასის მოთხოვნა</a>
     </div>
   </div>
@@ -554,9 +561,9 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
     </div>
     <ul class="services">
       <li class="service" data-reveal style="--c:var(--blue)"><span class="service-num" aria-hidden="true">01</span><span class="service-icon">{{I_RULER}}</span><p class="service-title">აზომვა და შერჩევა</p><p class="service-text">მოვალთ, უფასოდ ავზომავთ შესასვლელს და შეგირჩევთ სისტემას.</p></li>
-      <li class="service" data-reveal style="--c:var(--violet);--d:1"><span class="service-num" aria-hidden="true">02</span><span class="service-icon">{{I_TOOL}}</span><p class="service-title">მონტაჟი</p><p class="service-text">დავამონტაჟებთ, გავმართავთ და თანამშრომლებს ვასწავლით.</p></li>
-      <li class="service" data-reveal style="--c:var(--teal);--d:2"><span class="service-num" aria-hidden="true">03</span><span class="service-icon">{{I_SHIELD}}</span><p class="service-title">სერვისი და გარანტია</p><p class="service-text">გარანტია, შეკეთება და მომსახურება მთელ საქართველოში.</p></li>
-      <li class="service" data-reveal style="--c:var(--orange);--d:3"><span class="service-num" aria-hidden="true">04</span><span class="service-icon">{{I_TRUCK}}</span><p class="service-title">მარაგის მიწოდება</p><p class="service-text">ჩიპებს და სტიკერებს საბითუმოდ, დროულად მოგაწვდით.</p></li>
+      <li class="service" data-reveal style="--c:var(--violet);--d:1"><span class="service-num" aria-hidden="true">02</span><span class="service-icon">{{I_TOOL}}</span><p class="service-title">მონტაჟი</p><p class="service-text">დავამონტაჟებთ, გავმართავთ და თანამშრომლებს მოხმარებას ვასწავლით.</p></li>
+      <li class="service" data-reveal style="--c:var(--teal);--d:2"><span class="service-num" aria-hidden="true">03</span><span class="service-icon">{{I_SHIELD}}</span><p class="service-title">სერვისი და გარანტია</p><p class="service-text">შეკეთება და მომსახურება მთელ საქართველოში — გარანტიის შემდეგაც.</p></li>
+      <li class="service" data-reveal style="--c:var(--orange);--d:3"><span class="service-num" aria-hidden="true">04</span><span class="service-icon">{{I_TRUCK}}</span><p class="service-title">მარაგის მიწოდება</p><p class="service-text">ჩიპებსა და სტიკერებს საბითუმოდ და დროულად მოგაწვდით.</p></li>
     </ul>
   </div>
 </section>
@@ -576,7 +583,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       <span class="note-icon">{{I_BOX}}</span>
       <div class="note-text">
         <p class="note-title">ეძებთ პროდუქტს, რომელიც კატალოგში არ არის?</p>
-        <p class="note-sub">აქ ძირითადი მოდელებია. ნებისმიერ სხვა პროდუქტს ჩამოვიტანთ ან დავამზადებთ შეკვეთით — სასურველი ზომით, ფერით და თქვენი ლოგოთი.</p>
+        <p class="note-sub">აქ ძირითადი მოდელებია. ნებისმიერ სხვა პროდუქტს ჩამოვიტანთ ან დავამზადებთ შეკვეთით — სასურველი ზომითა და ფერით.</p>
       </div>
       <a class="btn btn-primary btn-sm" href="#contact">დაგვიკავშირდით {{I_ARROW_BTN}}</a>
     </aside>
@@ -607,7 +614,6 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
           <dl class="facts">
             <div><dt>ანტენებს შორის</dt><dd>1–2.5 მ, მოდელის მიხედვით</dd></div>
             <div><dt>უპირატესობა</dt><dd>თხელი და იაფი სტიკერები</dd></div>
-            <div><dt>ნაკლი</dt><dd>ფოლგა და ლითონი ხელს უშლის</dd></div>
             <div><dt>ვისთვის</dt><dd>ტანსაცმელი, ფეხსაცმელი, ბუტიკები</dd></div>
           </dl>
         </div>
@@ -621,7 +627,6 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
           <dl class="facts">
             <div><dt>ანტენებს შორის</dt><dd>2.4 მ-მდე</dd></div>
             <div><dt>უპირატესობა</dt><dd>მუშაობს ლითონზე, ფოლგასა და სითხეებზე</dd></div>
-            <div><dt>ნაკლი</dt><dd>სტიკერი უფრო სქელი და ძვირია</dd></div>
             <div><dt>ვისთვის</dt><dd>სუპერმარკეტი, აფთიაქი, ელექტრონიკა</dd></div>
           </dl>
         </div>
@@ -635,7 +640,6 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
           <dl class="facts">
             <div><dt>წაკითხვის მანძილი</dt><dd>10 მ-მდე</dd></div>
             <div><dt>უპირატესობა</dt><dd>დაცვა და ინვენტარიზაცია ერთად; ცნობს, რომელი ნივთი გავიდა</dd></div>
-            <div><dt>ნაკლი</dt><dd>ეტიკეტი და სისტემა უფრო ძვირია</dd></div>
             <div><dt>ვისთვის</dt><dd>ქსელები, ბრენდები, საწყობები</dd></div>
           </dl>
         </div>
@@ -655,7 +659,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       <div class="howto" data-reveal style="--d:1">
         <h3 class="howto-title">როგორ ვმუშაობთ</h3>
         <ol class="steps">
-          <li class="step"><span class="step-num">1</span><div><p class="step-name">მოგვწერეთ, რა გჭირდებათ</p><p class="step-text">კატალოგიდან ან ნებისმიერი სხვა პროდუქტი — შეგირჩევთ საუკეთესო ვარიანტს.</p></div></li>
+          <li class="step"><span class="step-num">1</span><div><p class="step-name">მოგვწერეთ, რა გჭირდებათ</p><p class="step-text">კატალოგიდან ან მის გარეთ — შეგირჩევთ საუკეთესო ვარიანტს.</p></div></li>
           <li class="step"><span class="step-num">2</span><div><p class="step-name">ვუკვეთავთ პირდაპირ ქარხანაში</p><p class="step-text">შუამავლის გარეშე, ამიტომ ფასი დაბალია.</p><p class="step-flags"><span>{{FLAG_TR_S}}თურქეთი</span><span>{{FLAG_CN_S}}ჩინეთი</span></p></div></li>
           <li class="step"><span class="step-num">3</span><div><p class="step-name">ჩამოვიტანთ და დავამონტაჟებთ</p><p class="step-text">უმოკლეს ვადაში, მთელ საქართველოში.</p></div></li>
         </ol>
@@ -677,15 +681,15 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
       <h2 class="h2" id="contact-title">კონტაქტი</h2>
       <ul class="contact-list">
         <li class="contact-item"><span class="ci">{{I_PHONE}}</span><a class="cv" href="tel:{{PHONE_TEL}}"><small>ტელეფონი</small><strong>{{PHONE}}</strong></a><button type="button" class="copy" data-copy="{{PHONE}}" aria-label="ნომრის კოპირება"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg><svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></li>
-        <li class="contact-item"><span class="ci">{{I_MAIL}}</span><a class="cv" href="mailto:{{EMAIL}}"><small>ელ-ფოსტა</small><strong>{{EMAIL}}</strong></a><button type="button" class="copy" data-copy="{{EMAIL}}" aria-label="ელ-ფოსტის კოპირება"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg><svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></li>
         <li class="contact-item"><span class="ci">{{I_PIN}}</span><span class="cv"><small>მისამართი</small><strong>{{ADDRESS}}</strong></span></li>
       </ul>
       <div class="map">
         <iframe title="tags.ge რუკაზე" src="https://www.google.com/maps?q=Tbilisi%2C%20Georgia&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="map-open" href="https://www.google.com/maps?q=Tbilisi%2C%20Georgia" target="_blank" rel="noopener">რუკაზე გახსნა <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
     </div>
 
-    <form class="form" id="quote-form" novalidate data-endpoint="" data-email="{{EMAIL}}" data-reveal style="--d:1">
+    <form class="form" id="quote-form" novalidate data-endpoint="" data-whatsapp="{{WA}}" data-phone="{{PHONE}}" data-reveal style="--d:1">
       <h3>ფასის მოთხოვნა</h3>
       <p class="form-hint">მიუთითეთ მოდელი ან აღწერეთ, რა გჭირდებათ — კატალოგში რომ არ იყოს, მაინც მოვიძიებთ.</p>
       <div class="form-grid">
@@ -719,7 +723,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
         </div>
       </div>
       <div class="form-foot">
-        <p>მონაცემებს ვიყენებთ მხოლოდ პასუხისთვის.</p>
+        <p>თქვენს მონაცემებს მხოლოდ პასუხისთვის ვიყენებთ.</p>
         <button class="btn btn-primary" type="submit">გაგზავნა {{I_ARROW_BTN}}</button>
       </div>
       <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
@@ -1050,10 +1054,10 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
     var subject = 'ფასის მოთხოვნა — ' + val('name') + (val('company') ? ' (' + val('company') + ')' : '');
     var endpoint = form.getAttribute('data-endpoint');
     if (!endpoint) {
-      /* No form service connected yet: open the visitor's mail app with everything filled in. */
-      var body = Object.keys(data).map(function (k) { return k + ': ' + data[k]; }).join('\n');
-      window.location.href = 'mailto:' + form.getAttribute('data-email') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      setStatus('info', 'გაიხსნება ელ-ფოსტა მზა წერილით — დააჭირეთ „გაგზავნას“.');
+      /* No form service yet: open WhatsApp with the whole request written out, addressed to our number. */
+      var text = subject + '\n\n' + Object.keys(data).filter(function (k) { return data[k]; }).map(function (k) { return k + ': ' + data[k]; }).join('\n');
+      window.open('https://wa.me/' + form.getAttribute('data-whatsapp') + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      setStatus('info', 'გაიხსნება WhatsApp მზა შეტყობინებით — დააჭირეთ „გაგზავნას“.');
       return;
     }
     submit.setAttribute('aria-busy', 'true');
@@ -1066,7 +1070,7 @@ a.cv::after{content:"";position:absolute;inset:0;border-radius:16px}
         setStatus('ok', 'გმადლობთ! დაგიკავშირდებით 24 საათში.');
         form.reset(); items = []; save(); render();
       })
-      .catch(function () { setStatus('err', 'ვერ გაიგზავნა. დაგვირეკეთ ან მოგვწერეთ: ' + form.getAttribute('data-email')); })
+      .catch(function () { setStatus('err', 'ვერ გაიგზავნა. დაგვირეკეთ: ' + form.getAttribute('data-phone')); })
       .then(function () { submit.removeAttribute('aria-busy'); });
   });
   ['name', 'phone', 'email'].forEach(function (k) {

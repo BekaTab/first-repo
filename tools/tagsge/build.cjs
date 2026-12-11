@@ -6,7 +6,8 @@ const { categories, families } = require('./catalog.json');
 const imgs = fs.existsSync(__dirname + '/images.json') ? require('./images.json') : {};
 
 const SITE = 'https://tags.ge/';
-const C = { PHONE: '+995 5XX XX XX XX', PHONE_TEL: '+9955XXXXXXXX', EMAIL: 'info@tags.ge', ADDRESS: 'თბილისი, საქართველო' };
+// Contacts. No e-mail yet: the request form sends its message to WhatsApp (WA) until an e-mail or form service is added.
+const C = { PHONE: '+995\u00A0577\u00A055\u00A038\u00A017', PHONE_TEL: '+995577553817', WA: '995577553817', ADDRESS: 'თბილისი, საქართველო' };
 
 const SHIELD = 'M20 2.2L35.2 7.4Q36 7.7 36 8.6V19.6C36 28.8 29.7 35.6 20.6 38.9Q20 39.1 19.4 38.9C10.3 35.6 4 28.8 4 19.6V8.6Q4 7.7 4.8 7.4Z';
 const markInner = '<rect x="10.6" y="11" width="3.2" height="18" rx="1.6" fill="#fff"/><rect x="26.2" y="11" width="3.2" height="18" rx="1.6" fill="#fff"/><circle cx="20" cy="20" r="2.3" fill="#fff"/><path d="M17.1 16.6a4.6 4.6 0 0 0 0 6.8M22.9 16.6a4.6 4.6 0 0 1 0 6.8" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".75"/>';
@@ -91,15 +92,25 @@ function gallery(f) {
 // Product window like a shop's product page: photos on the left; on the right the description,
 // "choose a model" tiles (photo + name), the chosen model's specs, and the request button.
 const keep = v => esc(v).replace(/ × /g, ' × ').replace(/(\d) (მმ|სმ|მ|კგ|გ|ც\.|გაუსი|MHz|kHz)(?![\p{L}])/gu, '$1 $2');
+const mm = (v, head) => /, მმ$/.test(head || '') && /\d$/.test(v) ? v + ' მმ' : v;
 function variants(f) {
   const numbered = f.cols[0] === '№';            // UHF labels: rows are numbered, the dry inlay code names them
-  return f.rows.map(r => {
+  const bySize = f.cols[0] === 'ანტენა, მმ';     // HF labels: rows are antenna sizes
+  const short = chip => chip.replace(/^(NXP|Impinj|QMars|Kaluway)\s+/, '');
+  const vs = f.rows.map(r => {
     const cells = [r.m, ...r.v];
-    const name = numbered ? r.v[1] : r.m;
-    const sub = numbered ? `${r.v[2]}${/\d$/.test(r.v[2]) ? ' მმ' : ''} · ${r.v[0]}` : (r.v[0] || '');
-    const specs = f.cols.map((h, i) => [h, cells[i]]).filter(([h, v], i) => i > 0 && !(numbered && i === 2) && v && v !== '—');
-    return { name, sub, img: r.img, specs };
+    let title = r.m, sub = mm(r.v[0] || '', f.cols[1]), name = r.m;
+    if (numbered) { title = name = r.v[1]; sub = `${mm(r.v[2], 'x, მმ')} · ${r.v[0]}`; }
+    if (bySize) { title = mm(r.m, f.cols[0]); sub = r.v[0]; name = `${title}, ${r.v[0].split(' / ')[0]}`; }
+    const specs = f.cols.map((h, i) => [h, cells[i]]).filter(([h, v], i) => (bySize ? true : i > 0) && !(numbered && (i === 0 || i === 2)) && v && v !== '—');
+    return { title, name, sub, img: r.img, specs, wet: numbered ? r.v[3] : '', chip: numbered ? r.v[0] : '' };
   });
+  if (numbered) {                                 // the same dry inlay code can appear twice
+    const count = {}; vs.forEach(v => { count[v.name] = (count[v.name] || 0) + 1; });
+    vs.forEach(v => { if (count[v.name] > 1) v.name = vs.filter(x => x.name === v.name && x.chip !== v.chip).length ? `${v.name} (${short(v.chip)})` : `${v.name} / ${v.wet}`; });
+    vs.forEach(v => { v.title = v.name; });
+  }
+  return vs;
 }
 function detail(f) {
   const c = catById[f.cat];
@@ -113,9 +124,9 @@ function detail(f) {
             <ul class="pdp-facts">${f.facts.map(([k, v]) => `<li><span>${k}</span><b>${esc(v)}</b></li>`).join('')}</ul>` : '';
   const tiles = many ? `
             <div class="vpick">
-              <p class="vsel">მოდელი: <b class="vsel-name">${esc(vs[0].name)}</b> <span class="vsel-count">(${vs.length} ვარიანტი)</span></p>
+              <p class="vsel">${f.cols[0] === 'ანტენა, მმ' ? 'ზომა' : 'მოდელი'}: <b class="vsel-name">${esc(vs[0].name)}</b> <span class="vsel-count">(${vs.length} ვარიანტი)</span></p>
               <div class="vopts${withPics ? '' : ' vopts-text'}" role="radiogroup" aria-label="აირჩიეთ მოდელი">${vs.map((v, i) => `
-                <button type="button" class="vopt" role="radio" aria-checked="${i === 0}" data-i="${i}" data-name="${esc(v.name)}"${v.img ? ` data-src="${src(v.img)}"` : ''}>${withPics ? (v.img ? `<img src="${thumb(v.img)}" alt="" width="160" height="120" loading="lazy" decoding="async">` : '<span class="vopt-noimg" aria-hidden="true"></span>') : ''}<span class="vopt-name">${esc(v.name)}</span>${v.sub ? `<span class="vopt-sub">${keep(v.sub)}</span>` : ''}</button>`).join('')}
+                <button type="button" class="vopt" role="radio" aria-checked="${i === 0}" data-i="${i}" data-name="${esc(v.name)}"${v.img ? ` data-src="${src(v.img)}"` : ''}>${withPics ? (v.img ? `<img src="${thumb(v.img)}" alt="" width="160" height="120" loading="lazy" decoding="async">` : '<span class="vopt-noimg" aria-hidden="true"></span>') : ''}<span class="vopt-name">${esc(v.title)}</span>${v.sub ? `<span class="vopt-sub">${keep(v.sub)}</span>` : ''}</button>`).join('')}
               </div>
             </div>` : '';
   const specs = vs.map((v, i) => v.specs.length ? `
@@ -189,7 +200,6 @@ const ld = {
       logo: SITE + 'icon-512.png',
       image: [SITE + 'og-image.jpg'],
       telephone: strip(C.PHONE),
-      email: C.EMAIL,
       priceRange: '₾',
       currenciesAccepted: 'GEL',
       address: { '@type': 'PostalAddress', addressLocality: 'თბილისი', addressRegion: 'თბილისი', addressCountry: 'GE' },

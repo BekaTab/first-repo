@@ -179,6 +179,17 @@ const ok = (cond, msg) => { if (cond) { pass++; } else { fail++; console.log('FA
   await p.click('#quote-items li:first-child button');
   ok((await p.$$eval('#quote-items li', l => l.length)) === 1, 'chip removed');
 
+  // without a form service the request opens WhatsApp to our number, with everything written out
+  await p.evaluate(() => { window.__opened = []; window.open = (u) => { window.__opened.push(u); return null; }; });
+  await p.fill('#f-name', 'ნინო');
+  await p.fill('#f-phone', '599 11 22 33');
+  await p.click('#quote-form button[type="submit"]');
+  const wa = await p.evaluate(() => window.__opened[0] || '');
+  ok(wa.startsWith('https://wa.me/995577553817?text='), 'WhatsApp link: ' + wa.slice(0, 40));
+  ok(decodeURIComponent(wa).includes('ნინო') && /RFID/.test(decodeURIComponent(wa)), 'WhatsApp text has name and products');
+  ok((await p.textContent('#form-status')).includes('WhatsApp'), 'WhatsApp status shown');
+  await p.fill('#f-name', ''); await p.fill('#f-phone', '');
+
   // form via a mock endpoint
   await p.route('**/mock-endpoint', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' }));
   await p.evaluate(() => document.getElementById('quote-form').setAttribute('data-endpoint', '/mock-endpoint'));
