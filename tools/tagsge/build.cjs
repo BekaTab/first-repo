@@ -1,5 +1,7 @@
 // Builds tagsge/index.html from template.html + catalog.json (+ images.json from images.py).
 const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
 const OUT = process.argv[2];
 const tags = require('./tags.json').d, ge = require('./ge.json').d;
 const { categories, families } = require('./catalog.json');
@@ -64,8 +66,21 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 const TECH = { rf: 'RF', am: 'AM', rfid: 'RFID', nfc: 'NFC' };
 const catById = Object.fromEntries(categories.map(c => [c.id, c]));
 
-const src = spec => `img/p/${imgs[spec] || 'missing'}.webp`;
-const thumb = spec => `img/p/${imgs[spec] || 'missing'}-s.webp`;
+// Photo URLs end in ?v=<hash of the file>. vercel.json lets browsers keep photos for 30 days, so when a
+// file changes under the same name (as when T015 and T002 swapped photos) the URL must change too,
+// or returning visitors keep seeing the old photo.
+const IMG_DIR = path.join(path.dirname(OUT), 'img', 'p');
+const photoVer = {};
+function photo(spec, suffix = '') {
+  const name = `${imgs[spec] || 'missing'}${suffix}.webp`;
+  if (!(name in photoVer)) {
+    const file = path.join(IMG_DIR, name);
+    photoVer[name] = fs.existsSync(file) ? '?v=' + crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 8) : '';
+  }
+  return `img/p/${name}${photoVer[name]}`;
+}
+const src = spec => photo(spec);
+const thumb = spec => photo(spec, '-s');
 const numModels = f => f.cols[0] === '№' || f.cols[0] === 'ანტენა, მმ' ? f.rows.length : f.rows.length;
 const unitFrom = f => (f.id === 'uhf-labels' || f.id === 'hf-labels') ? 'ტიპიდან' : 'მოდელიდან';
 // Like the "+6 more" swatches on big shops: small photos of the models inside, then a plain sentence
@@ -160,7 +175,7 @@ function card(f) {
   const search = [f.name, f.short, catById[f.cat].name, ...f.rows.map(r => r.m), ...f.rows.flatMap(r => r.v)].join(' ').toLowerCase();
   return `
       <article class="fam" id="${f.id}" data-fam="${f.id}" data-search="${esc(search)}">
-        <div class="fam-media"><img src="${src(f.hero).replace('.webp', '-m.webp')}" srcset="${src(f.hero).replace('.webp', '-m.webp')} 480w, ${src(f.hero)} 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="${esc(f.name)}" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true">${I.I_CHECK}</span></div>
+        <div class="fam-media"><img src="${photo(f.hero, '-m')}" srcset="${photo(f.hero, '-m')} 480w, ${src(f.hero)} 720w" sizes="(max-width: 600px) 78vw, (max-width: 1100px) 33vw, 290px" alt="${esc(f.name)}" width="720" height="540" loading="lazy" decoding="async"><span class="fam-picked" aria-hidden="true">${I.I_CHECK}</span></div>
         <div class="fam-body">
           <h4 class="fam-name"><a href="p/${f.id}" class="fam-link">${f.name}</a></h4>
           <p class="fam-short">${f.short}</p>
@@ -248,7 +263,7 @@ let html = fs.readFileSync(__dirname + '/template.html', 'utf8');
 html = html.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => { if (!(k in rep)) throw new Error('missing ' + k); return rep[k]; });
 fs.writeFileSync(OUT, html);
 const seo = require('./seo.cjs')({
-  families, categories, catById, imgs, C, I, logo, keep, variants, esc, strip, SITE,
-  outDir: require('path').dirname(OUT), templateHtml: fs.readFileSync(__dirname + '/template.html', 'utf8'),
+  families, categories, catById, imgs, photo, C, I, logo, keep, variants, esc, strip, SITE,
+  outDir: path.dirname(OUT), templateHtml: fs.readFileSync(__dirname + '/template.html', 'utf8'),
 });
 console.log('wrote', OUT, (html.length / 1024).toFixed(1) + ' KB,', families.length, 'families,', rep.MODEL_COUNT, 'variants,', Object.keys(imgs).length, 'images mapped;', seo.pages, 'product pages,', seo.sitemapUrls, 'sitemap URLs');

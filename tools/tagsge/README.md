@@ -9,6 +9,8 @@ Sources for `tagsge/index.html`. The published site has no build step; run this 
 | `build.cjs` | fills the template: product cards and windows, JSON-LD, logo, icons, flags; also writes `tagsge/sitemap.xml`. Contact placeholders (phone, email, address) are the `C` object at the top. |
 | `seo.cjs` | called by `build.cjs`: writes the 42 product pages (`p/<id>.html`), `assets/site.css`, `sitemap.xml`, `robots.txt`, `llms.txt` and `llms-full.txt` |
 | `images.json` | photo source → file name in `tagsge/img/p/` |
+
+Every photo URL ends in `?v=<hash of the file>` (`photo()` in `build.cjs`). Browsers keep photos for 30 days (`tagsge/vercel.json`), so after replacing a photo under the same file name, rebuild: the new hash makes browsers fetch the new file.
 | `tags.json`, `ge.json` | logo wordmark outlines |
 | `images.py` | how the product photos were made from the two PDF catalogues and the supplier's website (crop, Real-ESRGAN 4× for small photos, white background, WebP). Its inputs are not in the repository. |
 | `e2e.cjs` | Playwright end-to-end test |

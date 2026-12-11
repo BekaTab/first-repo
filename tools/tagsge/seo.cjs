@@ -7,9 +7,9 @@ const fs = require('fs');
 const path = require('path');
 
 module.exports = function writeSeo(o) {
-  const { families, categories, catById, imgs, C, I, logo, keep, variants, esc, strip, SITE, outDir, templateHtml } = o;
+  const { families, categories, catById, imgs, photo, C, I, logo, keep, variants, esc, strip, SITE, outDir, templateHtml } = o;
   const P = '../';                                   // product pages live one folder down
-  const img = (spec, suffix = '') => `img/p/${imgs[spec] || 'missing'}${suffix}.webp`;
+  const img = photo;                                 // img/p/<name><suffix>.webp?v=<hash>, see build.cjs
   const abs = u => SITE + u;
   const today = new Date().toISOString().slice(0, 10);
   const trimDot = s => String(s).replace(/[.\s]+$/, '');
